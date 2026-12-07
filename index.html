@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Plateforme d'apprentissage TOEIC A2 vers B1/B2 : fiches de grammaire, glossaire de 1000 mots, quiz, jeux et suivi de progression.">
+<title>TOEIC Trainer — A2 → B1/B2</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root{
+  --bg:#0a0f1e; --bg-2:#0f172a; --panel:#16213b; --card:#1e293b;
+  --card-line:rgba(56,189,248,.15); --line:rgba(148,163,184,.18);
+  --accent:#38bdf8; --accent-2:#818cf8; --accent-soft:rgba(56,189,248,.12);
+  --text:#e8eef8; --muted:rgba(226,232,240,.62);
+  --ok:#34d399; --bad:#f87171; --shadow:0 4px 24px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{
+  margin:0; color:var(--text); min-height:100vh;
+  background:linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%);
+  background-attachment:fixed;
+  font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55; -webkit-text-size-adjust:100%; color-scheme:dark;
+}
+header{
+  position:sticky; top:0; z-index:30;
+  background:rgba(10,15,30,.7);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(56,189,248,.16);
+}
+.topbar{max-width:1100px;margin:0 auto;padding:14px 16px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:1.06rem;letter-spacing:.2px;margin:0}
+.brand span{color:var(--accent)}
+.level{font-size:.7rem;color:var(--muted);border:1px solid rgba(56,189,248,.25);padding:2px 8px;border-radius:999px;white-space:nowrap;background:rgba(56,189,248,.06)}
+nav{
+  max-width:1100px;margin:0 auto;display:flex;flex-wrap:nowrap;gap:2px;
+  overflow-x:auto;overflow-y:hidden;padding:8px 16px 0;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+nav::-webkit-scrollbar{display:none}
+.tab{
+  background:transparent;border:0;border-bottom:2px solid transparent;
+  color:rgba(226,232,240,.62);padding:9px 13px;font:inherit;font-size:.88rem;
+  font-weight:600;cursor:pointer;white-space:nowrap;border-radius:8px 8px 0 0;
+}
+.tab:hover{color:#fff;background:rgba(56,189,248,.07)}
+.tab.active{color:var(--accent);font-weight:700;border-bottom-color:var(--accent)}
+main{max-width:1100px;margin:0 auto;padding:22px 16px 64px}
+.panel{display:none}
+.panel.active{display:block}
+h1{font-size:clamp(1.1rem,4vw,1.5rem);margin:0 0 4px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(.95rem,2.6vw,1.08rem);margin:0 0 10px;font-weight:700}
+h3{font-size:clamp(.9rem,2.4vw,1rem);margin:0 0 8px;color:#f1f5f9;font-weight:600}
+p.lead{color:var(--muted);font-size:.9rem;margin:0 0 18px;max-width:70ch}
+.card{
+  background:var(--card);border:1px solid var(--card-line);border-radius:16px;
+  padding:16px;box-shadow:var(--shadow);width:100%;
+}
+.btn{
+  background:var(--accent);color:#0a0f1e;border:0;border-radius:8px;
+  padding:10px 16px;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;
+}
+.btn:hover{background:#7dd3fc}
+.btn.secondary{background:rgba(10,15,30,.6);color:var(--text);border:1px solid var(--card-line)}
+.btn.secondary:hover{background:rgba(56,189,248,.1)}
+.btn.danger{background:transparent;color:var(--bad);border:1px solid rgba(248,113,113,.3)}
+.muted{color:var(--muted)}
+.small{font-size:.8rem}
+
+/* ---------- Fiches ---------- */
+.chapter{margin-bottom:28px}
+.chapter-head{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.chapter-head .num{color:var(--accent);font-size:.8rem;font-weight:700;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.chapter-head h2{margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.rule{color:#cbd5e1;font-size:.88rem;margin:0 0 12px}
+.ex{list-style:none;margin:0;padding:0;font-size:.87rem}
+.ex li{padding:7px 0;border-top:1px dashed var(--line)}
+.ex li:first-child{border-top:0;padding-top:0}
+.ex .en{display:block;color:#f1f5f9;font-weight:600}
+.ex .fr{display:block;color:var(--muted);font-size:.82rem}
+.ex .en b{color:var(--accent);font-weight:700}
+
+/* ---------- Glossaire ---------- */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+input[type=search]{flex:1 1 260px;min-width:0;background:rgba(10,15,30,.65);color:var(--text);border:1px solid var(--card-line);border-radius:8px;padding:10px 12px;font:inherit;font-size:.9rem;outline:none}
+input[type=search]:focus{border-color:var(--accent)}
+input[type=search]::placeholder{color:rgba(226,232,240,.4)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{background:rgba(10,15,30,.65);border:1px solid var(--line);color:var(--muted);padding:6px 12px;border-radius:999px;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip:hover{color:var(--text);border-color:rgba(56,189,248,.35)}
+.chip.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.count{color:var(--muted);font-size:.78rem;margin:0 0 10px}
+.tablewrap{max-height:64vh;overflow:auto;border:1px solid var(--card-line);border-radius:16px;background:#172035;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+thead th{position:sticky;top:0;z-index:2;background:#16213b;text-align:left;padding:10px 12px;font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);border-bottom:1px solid var(--card-line)}
+tbody td{padding:8px 12px;border-bottom:1px solid rgba(148,163,184,.1);vertical-align:top}
+tbody tr{cursor:pointer}
+tbody tr:nth-child(odd){background:#1e293b}
+tbody tr:nth-child(even){background:#172035}
+tbody tr:hover{background-image:linear-gradient(rgba(56,189,248,.10),rgba(56,189,248,.10))}
+tbody tr.seen .w-en::after{content:" ✓";color:var(--ok);font-size:.8em}
+.w-en{font-weight:600;color:#f1f5f9}
+.theme-tag{display:inline-block;font-size:.68rem;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.empty{padding:28px 12px;text-align:center;color:var(--muted);font-size:.9rem}
+
+/* ---------- Quiz ---------- */
+.quiz-top{display:flex;justify-content:space-between;gap:10px;font-size:.82rem;color:var(--muted);margin-bottom:8px}
+.progress{height:6px;background:rgba(10,15,30,.7);border-radius:999px;overflow:hidden;margin-bottom:16px}
+.progress>div{height:100%;background:linear-gradient(90deg,#38bdf8,#818cf8);width:0;border-radius:999px}
+.qtext{font-size:1rem;margin:0 0 14px;color:#f1f5f9;line-height:1.6}
+.opt{display:block;width:100%;text-align:left;background:#172035;border:1px solid var(--line);color:var(--text);padding:11px 14px;border-radius:8px;margin-top:8px;font:inherit;font-size:.9rem;cursor:pointer}
+.opt:hover:not(:disabled){border-color:rgba(56,189,248,.45);background:#1b2a42}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--ok);background:#0c2a22}
+.opt.wrong{border-color:var(--bad);background:#2a1215}
+.feedback{display:none;margin-top:14px;padding:12px 14px;border-radius:8px;background:#172035;border-left:3px solid var(--accent);font-size:.88rem;color:#cbd5e1}
+.feedback.show{display:block}
+.feedback strong{color:#f1f5f9}
+#quizNext{margin-top:14px}
+.result-score{font-size:2rem;font-weight:800;color:var(--accent);margin:4px 0}
+
+/* ---------- Jeux ---------- */
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px;align-items:start}
+.game .lead{font-size:.84rem;margin-bottom:14px}
+.hang-wrap{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.gallows{flex:0 0 108px;width:108px;height:108px}
+.gallows [data-part]{stroke:#38bdf8;stroke-width:3;fill:none;stroke-linecap:round}
+.gallows [data-part].hidden{display:none}
+.gallows .frame{stroke:#38bdf8;stroke-width:3;fill:none;stroke-linecap:round;opacity:.55}
+.hang-info{min-width:0}
+.hint{font-size:.82rem;color:var(--muted);margin:0 0 6px}
+.hang-word{font:700 1.2rem ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.28em;margin:0 0 6px;color:#f1f5f9;word-break:break-word}
+.hang-msg{font-size:.8rem;margin:0;color:var(--muted);min-height:1.2em}
+.keys{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin:12px 0}
+.key{background:#172035;border:1px solid var(--line);color:var(--text);border-radius:7px;padding:7px 0;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}
+.key:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.key:disabled{opacity:.3;cursor:default}
+.memo-stats{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-bottom:12px}
+.memo-stats strong{color:var(--text);font-variant-numeric:tabular-nums}
+.memo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.mcard{position:relative;aspect-ratio:3/4;perspective:700px;cursor:pointer;background:transparent;border:0;padding:0;font:inherit}
+.mcard .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .35s ease}
+.mcard.flipped .inner{transform:rotateY(180deg)}
+.mface{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:5px;border-radius:10px;border:1px solid rgba(56,189,248,.45);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;word-break:break-word}
+.mfront{background:#1e293b;color:var(--accent);font-size:1.15rem;font-weight:700;border-color:var(--accent)}
+.mback{background:#0a0f1e;color:var(--text);transform:rotateY(180deg);font-size:.73rem;font-weight:600;line-height:1.25}
+.mcard.matched .mback{border-color:var(--ok);background:#0e2b26;color:#a7f3d0}
+.mcard.matched{cursor:default}
+.memo-msg{font-size:.8rem;color:var(--muted);margin:0 0 10px;min-height:1.2em}
+
+/* ---------- Dashboard ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat{
+  background:var(--card);border:1px solid var(--card-line);border-radius:16px;
+  padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;
+}
+.stat .label{order:2;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:6px 0 0;line-height:1.35}
+.stat .value{order:1;font-size:clamp(1.7rem,5vw,2.1rem);font-weight:700;color:var(--accent);line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .sub{order:3;font-size:.72rem;color:var(--muted);margin-top:2px}
+.bar{height:8px;background:rgba(10,15,30,.7);border-radius:999px;overflow:hidden;margin-top:10px}
+.bar>div{height:100%;background:linear-gradient(90deg,#38bdf8,#818cf8);width:0;border-radius:999px}
+.dash-block{background:var(--card);border:1px solid var(--card-line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.dash-block h2{margin-bottom:6px}
+.dash-block p{font-size:.86rem;color:var(--muted);margin:0 0 12px}
+
+@media (max-width:600px){
+  main{padding:18px 12px 56px}
+  .topbar{padding:12px 12px 0}
+  nav{padding:8px 12px 0}
+  .cards{grid-template-columns:1fr}
+  .games{grid-template-columns:1fr}
+  .card{padding:16px}
+  .keys{grid-template-columns:repeat(7,1fr)}
+  .memo{gap:6px}
+  .mback{font-size:.66rem}
+  .tablewrap{max-height:58vh}
+  thead th,tbody td{padding:8px 9px}
+  .theme-tag{font-size:.62rem;padding:2px 6px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat{padding:14px}
+  .stat .label{font-size:.64rem}
+}
+@media (max-width:480px){
+  .tablewrap{max-height:54vh;border-radius:12px}
+  table{font-size:.78rem}
+  thead th,tbody td{padding:7px 6px}
+  thead th:last-child,tbody td:last-child{padding-left:4px;padding-right:4px}
+  .w-en{font-size:.8rem}
+  .theme-tag{font-size:.56rem;padding:2px 5px}
+  .hang-wrap{gap:10px}
+  .gallows{flex-basis:92px;width:92px;height:92px}
+  .mback{font-size:.62rem}
+  .card{padding:16px}
+}
+@media (max-width:380px){
+  .stat .value{font-size:1.35rem}
+  .stat .label{font-size:.6rem}
+  .mback{font-size:.58rem}
+  .key{font-size:.72rem;padding:6px 0}
+  .tablewrap table{table-layout:fixed;width:100%}
+  .tablewrap thead th:nth-child(1),.tablewrap tbody td:nth-child(1){width:34%}
+  .tablewrap thead th:nth-child(2),.tablewrap tbody td:nth-child(2){width:40%}
+  .tablewrap thead th:nth-child(3),.tablewrap tbody td:nth-child(3){width:26%}
+  .tablewrap thead th,.tablewrap tbody td{word-break:break-word;padding:6px 5px}
+  .tablewrap thead th:last-child,.tablewrap tbody td:last-child{padding-left:5px;padding-right:5px}
+  .theme-tag{white-space:normal}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <p class="brand">TOEIC <span>Trainer</span></p>
+    <span class="level">A2 → B1/B2</span>
+  </div>
+  <nav role="tablist" aria-label="Sections">
+    <button class="tab active" role="tab" aria-selected="true" data-tab="fiches" id="tab-fiches">Fiches</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="glossaire" id="tab-glossaire">Glossaire</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="quiz" id="tab-quiz">Quiz</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="jeux" id="tab-jeux">Jeux</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="dashboard" id="tab-dashboard">Dashboard</button>
+  </nav>
+</header>
+<main>
+<section class="panel active" id="fiches" role="tabpanel" aria-labelledby="tab-fiches">
+  <h1>Fiches de grammaire</h1>
+  <p class="lead">L'essentiel pour passer de A2 à B1/B2 au TOEIC : une règle courte, deux exemples anglais avec leur traduction.</p>
+
+  <article class="chapter">
+    <div class="chapter-head"><span class="num">01</span><h2>Les temps</h2></div>
+    <div class="cards">
+      <div class="card">
+        <h3>Present simple</h3>
+        <p class="rule">Sujet + verbe (+ <b>s</b> à la 3<sup>e</sup> personne). Habitudes, vérités générales, horaires fixes.</p>
+        <ul class="ex">
+          <li><span class="en">The meeting <b>starts</b> at 9 a.m.</span><span class="fr">La réunion commence à 9 h.</span></li>
+          <li><span class="en">She <b>works</b> in the sales department.</span><span class="fr">Elle travaille au service des ventes.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Present continuous</h3>
+        <p class="rule"><b>be + verbe-ing</b>. Action en cours, situation temporaire, projet déjà prévu.</p>
+        <ul class="ex">
+          <li><span class="en">I <b>am writing</b> the report now.</span><span class="fr">J'écris le rapport maintenant.</span></li>
+          <li><span class="en">They <b>are staying</b> at the Hilton this week.</span><span class="fr">Ils séjournent au Hilton cette semaine.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Past simple</h3>
+        <p class="rule">Verbe + <b>-ed</b> (irréguliers à apprendre). Action terminée, souvent avec une date ou un moment précis.</p>
+        <ul class="ex">
+          <li><span class="en">We <b>received</b> the invoice yesterday.</span><span class="fr">Nous avons reçu la facture hier.</span></li>
+          <li><span class="en">He <b>left</b> the office at 6 p.m.</span><span class="fr">Il a quitté le bureau à 18 h.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Present perfect</h3>
+        <p class="rule"><b>have / has + participe passé</b>. Bilan, expérience, action non datée ; avec <b>since</b> ou <b>for</b>.</p>
+        <ul class="ex">
+          <li><span class="en">I <b>have worked</b> here for five years.</span><span class="fr">Je travaille ici depuis cinq ans.</span></li>
+          <li><span class="en">She <b>has just sent</b> the email.</span><span class="fr">Elle vient d'envoyer l'e-mail.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Futur</h3>
+        <p class="rule"><b>will + base verbale</b> (décision, prédiction) ; <b>be going to + base verbale</b> (intention, indice visible).</p>
+        <ul class="ex">
+          <li><span class="en">The train <b>will arrive</b> at 10:15.</span><span class="fr">Le train arrivera à 10 h 15.</span></li>
+          <li><span class="en">We <b>are going to launch</b> the product in May.</span><span class="fr">Nous allons lancer le produit en mai.</span></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="chapter">
+    <div class="chapter-head"><span class="num">02</span><h2>Prépositions</h2></div>
+    <div class="cards">
+      <div class="card">
+        <h3>At / in / on</h3>
+        <p class="rule"><b>at</b> + heure ou lieu précis ; <b>in</b> + mois, année, ville, pays ; <b>on</b> + jour, date.</p>
+        <ul class="ex">
+          <li><span class="en">The interview is <b>at</b> 3 p.m. <b>on</b> Monday.</span><span class="fr">L'entretien est à 15 h lundi.</span></li>
+          <li><span class="en">She works <b>in</b> London <b>in</b> July.</span><span class="fr">Elle travaille à Londres en juillet.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Since / for / during</h3>
+        <p class="rule"><b>since</b> + point de départ ; <b>for</b> + durée ; <b>during</b> + période ou événement.</p>
+        <ul class="ex">
+          <li><span class="en">I have been here <b>since</b> 2020.</span><span class="fr">Je suis ici depuis 2020.</span></li>
+          <li><span class="en">Sales rose <b>during</b> the summer.</span><span class="fr">Les ventes ont augmenté pendant l'été.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>By / until</h3>
+        <p class="rule"><b>by</b> + limite = au plus tard ; <b>until</b> + continuation jusqu'à un moment.</p>
+        <ul class="ex">
+          <li><span class="en">Please reply <b>by</b> Friday.</span><span class="fr">Merci de répondre avant vendredi (au plus tard).</span></li>
+          <li><span class="en">The shop is open <b>until</b> 8 p.m.</span><span class="fr">Le magasin est ouvert jusqu'à 20 h.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Lieu et transport</h3>
+        <p class="rule"><b>by</b> + moyen de transport (by bus, by car) ; <b>on foot</b> ; <b>in</b> + espace fermé.</p>
+        <ul class="ex">
+          <li><span class="en">I go to work <b>by bus</b>.</span><span class="fr">Je vais au travail en bus.</span></li>
+          <li><span class="en">The files are <b>in</b> the drawer.</span><span class="fr">Les dossiers sont dans le tiroir.</span></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="chapter">
+    <div class="chapter-head"><span class="num">03</span><h2>Connecteurs</h2></div>
+    <div class="cards">
+      <div class="card">
+        <h3>However / although</h3>
+        <p class="rule"><b>However</b> = cependant, en début de phrase + virgule. <b>Although</b> + sujet + verbe (concession).</p>
+        <ul class="ex">
+          <li><span class="en">The price is high. <b>However</b>, the quality is excellent.</span><span class="fr">Le prix est élevé. Cependant, la qualité est excellente.</span></li>
+          <li><span class="en"><b>Although</b> he was tired, he finished the report.</span><span class="fr">Bien qu'il fût fatigué, il a terminé le rapport.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Because / so</h3>
+        <p class="rule"><b>because</b> introduit la cause ; <b>so</b> introduit la conséquence.</p>
+        <ul class="ex">
+          <li><span class="en">We cancelled the order <b>because</b> the item was damaged.</span><span class="fr">Nous avons annulé la commande parce que l'article était endommagé.</span></li>
+          <li><span class="en">It was raining, <b>so</b> we stayed inside.</span><span class="fr">Il pleuvait, donc nous sommes restés à l'intérieur.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Therefore / moreover</h3>
+        <p class="rule"><b>therefore</b> = par conséquent ; <b>moreover</b> = de plus (ajout d'un argument).</p>
+        <ul class="ex">
+          <li><span class="en">The flight was delayed; <b>therefore</b>, we missed the connection.</span><span class="fr">Le vol a été retardé ; par conséquent, nous avons raté la correspondance.</span></li>
+          <li><span class="en">The hotel is central. <b>Moreover</b>, it is affordable.</span><span class="fr">L'hôtel est central. De plus, il est abordable.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>In order to / so that</h3>
+        <p class="rule"><b>in order to + base verbale</b> (but) ; <b>so that + sujet + verbe</b> (but avec sujet différent).</p>
+        <ul class="ex">
+          <li><span class="en">She called <b>in order to</b> confirm the booking.</span><span class="fr">Elle a appelé afin de confirmer la réservation.</span></li>
+          <li><span class="en">Leave early <b>so that</b> you arrive on time.</span><span class="fr">Partez tôt afin d'arriver à l'heure.</span></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="chapter">
+    <div class="chapter-head"><span class="num">04</span><h2>Voix passive</h2></div>
+    <div class="cards">
+      <div class="card">
+        <h3>Formation</h3>
+        <p class="rule"><b>be + participe passé</b> (+ <b>by</b> + agent). Le temps de <b>be</b> porte le temps de la phrase.</p>
+        <ul class="ex">
+          <li><span class="en">The report <b>was written</b> by the intern.</span><span class="fr">Le rapport a été écrit par le stagiaire.</span></li>
+          <li><span class="en">The invoices <b>are sent</b> every month.</span><span class="fr">Les factures sont envoyées chaque mois.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Quand l'utiliser</h3>
+        <p class="rule">Quand l'action ou l'objet est plus important que l'agent, ou quand l'agent est inconnu.</p>
+        <ul class="ex">
+          <li><span class="en">The window <b>has been broken</b>.</span><span class="fr">La fenêtre a été cassée.</span></li>
+          <li><span class="en">English <b>is spoken</b> in many countries.</span><span class="fr">L'anglais est parlé dans de nombreux pays.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Passif avec modal</h3>
+        <p class="rule"><b>modal + be + participe passé</b> (must be signed, can be delivered).</p>
+        <ul class="ex">
+          <li><span class="en">The form <b>must be signed</b> by the manager.</span><span class="fr">Le formulaire doit être signé par le directeur.</span></li>
+          <li><span class="en">The package <b>can be delivered</b> tomorrow.</span><span class="fr">Le colis peut être livré demain.</span></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="chapter">
+    <div class="chapter-head"><span class="num">05</span><h2>Verbes modaux</h2></div>
+    <div class="cards">
+      <div class="card">
+        <h3>Can / could</h3>
+        <p class="rule">Capacité, permission, demande polie. <b>Could</b> est plus poli et sert aussi au conditionnel.</p>
+        <ul class="ex">
+          <li><span class="en"><b>Can</b> I use your phone?</span><span class="fr">Puis-je utiliser votre téléphone ?</span></li>
+          <li><span class="en"><b>Could</b> you send me the file?</span><span class="fr">Pourriez-vous m'envoyer le fichier ?</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Must / have to</h3>
+        <p class="rule">Obligation. <b>mustn't</b> = interdiction ; <b>don't have to</b> = ce n'est pas nécessaire.</p>
+        <ul class="ex">
+          <li><span class="en">You <b>must</b> wear a badge.</span><span class="fr">Vous devez porter un badge.</span></li>
+          <li><span class="en">You <b>don't have to</b> pay now.</span><span class="fr">Vous n'avez pas besoin de payer maintenant.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Should / ought to</h3>
+        <p class="rule">Conseil, recommandation. <b>Should</b> est le plus courant.</p>
+        <ul class="ex">
+          <li><span class="en">You <b>should</b> check the figures.</span><span class="fr">Vous devriez vérifier les chiffres.</span></li>
+          <li><span class="en">We <b>ought to</b> book earlier next time.</span><span class="fr">Nous devrions réserver plus tôt la prochaine fois.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>May / might</h3>
+        <p class="rule">Possibilité (<b>might</b> = moins probable) ; <b>may</b> sert aussi à demander la permission formellement.</p>
+        <ul class="ex">
+          <li><span class="en">It <b>may</b> rain this afternoon.</span><span class="fr">Il pourrait pleuvoir cet après-midi.</span></li>
+          <li><span class="en"><b>May</b> I come in?</span><span class="fr">Puis-je entrer ?</span></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+<section class="panel" id="glossaire" role="tabpanel" aria-labelledby="tab-glossaire">
+  <h1>Glossaire — 1000 mots</h1>
+  <p class="lead">Vocabulaire anglais A2 utile au TOEIC, classé par thème. Cherchez un mot, filtrez, puis cliquez sur une ligne pour la marquer comme vue.</p>
+  <div class="toolbar">
+    <input type="search" id="glossSearch" placeholder="Rechercher en anglais ou en français…" aria-label="Rechercher dans le glossaire" autocomplete="off">
+  </div>
+  <div class="chips" id="themeChips" role="group" aria-label="Filtrer par thème"></div>
+  <p class="count" id="glossCount"></p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th scope="col">Anglais</th><th scope="col">Français</th><th scope="col">Thème</th></tr></thead>
+      <tbody id="glossBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel" id="quiz" role="tabpanel" aria-labelledby="tab-quiz">
+  <h1>Quiz TOEIC — Part 5</h1>
+  <p class="lead">10 questions de grammaire et de vocabulaire. Une explication s'affiche après chaque réponse ; le score final est enregistré.</p>
+  <div class="quiz-top"><span id="quizCounter">Question 1 / 10</span><span id="quizScore">Score : 0</span></div>
+  <div class="progress"><div id="quizProg"></div></div>
+  <div class="card" id="quizCard">
+    <p class="qtext" id="quizQuestion"></p>
+    <div id="quizOptions"></div>
+    <div class="feedback" id="quizFeedback" aria-live="polite"></div>
+    <button class="btn" id="quizNext" type="button" style="display:none">Question suivante →</button>
+  </div>
+  <div class="card" id="quizResult" style="display:none"></div>
+</section>
+<section class="panel" id="jeux" role="tabpanel" aria-labelledby="tab-jeux">
+  <h1>Jeux</h1>
+  <p class="lead">Deux jeux rapides pour mémoriser le vocabulaire du glossaire.</p>
+  <div class="games">
+    <div class="card game">
+      <h2>Pendu</h2>
+      <p class="lead">Devine le mot anglais à partir de l'indice français. 6 erreurs maximum.</p>
+      <div class="hang-wrap">
+        <svg class="gallows" viewBox="0 0 120 120" aria-hidden="true">
+          <line class="frame" x1="10" y1="112" x2="92" y2="112"></line>
+          <line class="frame" x1="30" y1="112" x2="30" y2="18"></line>
+          <line class="frame" x1="30" y1="18" x2="82" y2="18"></line>
+          <line class="frame" x1="82" y1="18" x2="82" y2="32"></line>
+          <circle data-part="1" cx="82" cy="45" r="13"></circle>
+          <line data-part="2" x1="82" y1="58" x2="82" y2="86"></line>
+          <line data-part="3" x1="82" y1="64" x2="66" y2="76"></line>
+          <line data-part="4" x1="82" y1="64" x2="98" y2="76"></line>
+          <line data-part="5" x1="82" y1="86" x2="67" y2="106"></line>
+          <line data-part="6" x1="82" y1="86" x2="97" y2="106"></line>
+        </svg>
+        <div class="hang-info">
+          <p class="hint" id="hangHint"></p>
+          <p class="hang-word" id="hangWord"></p>
+          <p class="hang-msg" id="hangMsg" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="keys" id="hangKeys"></div>
+      <button class="btn secondary" id="hangReset" type="button">Nouveau mot</button>
+    </div>
+
+    <div class="card game">
+      <h2>Memory</h2>
+      <p class="lead">Associe chaque mot anglais à sa traduction française. 8 paires.</p>
+      <div class="memo-stats">
+        <span>Temps : <strong id="memoTime">00:00</strong></span>
+        <span>Coups : <strong id="memoMoves">0</strong></span>
+        <span>Paires : <strong id="memoPairs">0</strong>/8</span>
+      </div>
+      <div class="memo" id="memoGrid"></div>
+      <p class="memo-msg" id="memoMsg" aria-live="polite"></p>
+      <button class="btn secondary" id="memoReset" type="button">Nouvelle partie</button>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="dashboard" role="tabpanel" aria-labelledby="tab-dashboard">
+  <h1>Dashboard</h1>
+  <p class="lead">Votre progression est enregistrée dans ce navigateur (LocalStorage).</p>
+  <div class="stats">
+    <div class="stat">
+      <p class="label">Moyenne quiz</p>
+      <p class="value" id="statQuiz">—</p>
+      <p class="sub" id="statQuizSub">Aucun quiz terminé</p>
+    </div>
+    <div class="stat">
+      <p class="label">Mots vus</p>
+      <p class="value" id="statWords">0</p>
+      <p class="sub" id="statWordsSub">sur 1000 mots</p>
+    </div>
+    <div class="stat">
+      <p class="label">Parties jouées</p>
+      <p class="value" id="statGames">0</p>
+      <p class="sub">Pendu + Memory</p>
+    </div>
+    <div class="stat">
+      <p class="label">Dernière session</p>
+      <p class="value" id="statSession" style="font-size:1rem">—</p>
+      <p class="sub" id="statSessionSub">&nbsp;</p>
+    </div>
+  </div>
+  <div class="dash-block">
+    <h2>Progression du glossaire</h2>
+    <p id="dashWordsText">0 mot vu sur 1000.</p>
+    <div class="bar"><div id="dashWordsBar"></div></div>
+    <p class="small" style="margin-top:14px">Cliquez sur les lignes du glossaire pour marquer les mots comme vus. Les mots trouvés au Pendu et au Memory comptent aussi.</p>
+    <button class="btn danger" id="resetProgress" type="button" style="margin-top:8px">Réinitialiser la progression</button>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+
+/* ============================================================
+   GLOSSAIRE — 7 thèmes, environ 143 mots chacun (1000 au total)
+   Format : mot anglais | traduction française
+   ============================================================ */
+const GLOSSARY_RAW = {
+Affaires: `
+office|bureau
+meeting|réunion
+client|client
+customer|clientèle
+contract|contrat
+invoice|facture
+salary|salaire
+employee|employé
+employer|employeur
+manager|directeur
+colleague|collègue
+department|service
+company|entreprise
+business|affaires
+profit|bénéfice
+loss|perte
+budget|budget
+report|rapport
+deadline|date limite
+schedule|planning
+appointment|rendez-vous
+presentation|présentation
+negotiation|négociation
+agreement|accord
+supplier|fournisseur
+purchase|achat
+order|commande
+delivery|livraison
+warehouse|entrepôt
+stock|stock
+product|produit
+service|service
+market|marché
+marketing|mercatique
+advertisement|publicité
+brand|marque
+price|prix
+discount|remise
+refund|remboursement
+receipt|reçu
+payment|paiement
+cash|espèces
+bank|banque
+account|compte
+loan|prêt
+tax|impôt
+insurance|assurance
+warranty|garantie
+complaint|plainte
+offer|offre
+demand|demande
+competition|concurrence
+strategy|stratégie
+target|objectif
+goal|but
+task|tâche
+project|projet
+team|équipe
+leader|responsable
+staff|personnel
+hire|embaucher
+apply|postuler
+application|demande d'emploi
+interview|entretien
+resume|CV
+candidate|candidat
+position|poste
+promotion|promotion
+retire|prendre sa retraite
+training|formation
+skill|compétence
+experience|expérience
+qualification|qualification
+boss|patron
+secretary|secrétaire
+assistant|assistant
+stationery|fournitures de bureau
+printer|imprimante
+signature|signature
+headquarters|siège social
+branch|succursale
+factory|usine
+industry|industrie
+economy|économie
+finance|finance
+investment|investissement
+investor|investisseur
+shareholder|actionnaire
+revenue|chiffre d'affaires
+expense|dépense
+cost|coût
+fee|frais
+bill|addition
+currency|devise
+exchange rate|taux de change
+transfer|virement
+withdraw|retirer
+deposit|dépôt
+balance|solde
+transaction|transaction
+partnership|partenariat
+merger|fusion
+acquisition|acquisition
+launch|lancer
+campaign|campagne
+consumer|consommateur
+survey|sondage
+feedback|retour d'information
+quality|qualité
+quantity|quantité
+efficiency|efficacité
+productivity|productivité
+performance|performance
+growth|croissance
+decline|baisse
+increase|augmentation
+decrease|diminution
+income|revenu
+turnover|rotation du personnel
+recruitment|recrutement
+overtime|heures supplémentaires
+shift|poste de travail
+break|pause
+holiday|congé
+sick leave|congé maladie
+wage|salaire horaire
+bonus|prime
+pension|pension
+union|syndicat
+strike|grève
+deal|accord commercial
+customer service|service client
+logistics|logistique
+shipment|expédition
+freight|fret
+cargo|marchandise
+inventory|inventaire
+wholesale|vente en gros
+retail|vente au détail
+brochure|brochure
+leaflet|dépliant
+slogan|slogan
+sponsor|sponsor
+`,
+Voyage: `
+airport|aéroport
+flight|vol
+plane|avion
+pilot|pilote
+passenger|passager
+ticket|billet
+boarding pass|carte d'embarquement
+luggage|bagages
+suitcase|valise
+backpack|sac à dos
+passport|passeport
+visa|visa
+customs|douane
+security|sécurité
+gate|porte d'embarquement
+departure|départ
+arrival|arrivée
+delay|retard
+cancellation|annulation
+seat|siège
+aisle|couloir
+window|fenêtre
+crew|équipage
+steward|steward
+captain|capitaine
+destination|destination
+itinerary|itinéraire
+round trip|aller-retour
+one way|aller simple
+fare|tarif
+booking|réservation
+travel agency|agence de voyage
+tourist|touriste
+guide|guide
+landmark|monument
+museum|musée
+exhibition|exposition
+souvenir|souvenir
+postcard|carte postale
+camera|appareil photo
+map|carte
+journey|voyage
+trip|excursion
+tour|circuit
+cruise|croisière
+ferry|ferry
+boat|bateau
+ship|navire
+harbour|port
+port|port maritime
+train|train
+station|gare
+platform|quai
+railway|chemin de fer
+subway|métro
+bus|bus
+coach|autocar
+taxi|taxi
+car rental|location de voiture
+driver|chauffeur
+road|route
+highway|autoroute
+traffic|circulation
+traffic jam|embouteillage
+petrol|essence
+fuel|carburant
+parking|stationnement
+tunnel|tunnel
+bridge|pont
+distance|distance
+direction|direction
+north|nord
+south|sud
+east|est
+west|ouest
+border|frontière
+abroad|à l'étranger
+foreign|étranger
+country|pays
+city|ville
+village|village
+capital|capitale
+hotel|hôtel
+room|chambre
+key|clé
+reception|réception
+check in|enregistrement
+check out|départ de l'hôtel
+vacancy|chambre libre
+guest|invité
+host|hôte
+stay|séjour
+night|nuit
+breakfast|petit déjeuner
+lunch|déjeuner
+dinner|dîner
+restaurant|restaurant
+menu|menu
+waiter|serveur
+tip|pourboire
+table|table
+meal|repas
+drink|boisson
+water|eau
+coffee|café
+tea|thé
+beach|plage
+sea|mer
+island|île
+mountain|montagne
+lake|lac
+river|rivière
+forest|forêt
+park|parc
+garden|jardin
+weather|météo
+sun|soleil
+rain|pluie
+snow|neige
+wind|vent
+temperature|température
+season|saison
+summer|été
+winter|hiver
+spring|printemps
+autumn|automne
+tent|tente
+camping|camping
+hiking|randonnée
+sailing|voile
+surf|surf
+bicycle|vélo
+motorcycle|moto
+traffic light|feu de circulation
+zebra crossing|passage piéton
+suburb|banlieue
+neighbourhood|quartier
+address|adresse
+postcode|code postal
+timetable|horaire
+emergency|urgence
+hospital|hôpital
+pharmacy|pharmacie
+`,
+Informatique: `
+computer|ordinateur
+laptop|ordinateur portable
+screen|écran
+keyboard|clavier
+mouse|souris
+scanner|scanner
+software|logiciel
+hardware|matériel informatique
+program|programme
+app|application mobile
+data|données
+file|fichier
+folder|dossier
+document|document
+save|enregistrer
+delete|supprimer
+download|télécharger
+upload|téléverser
+install|installer
+update|mettre à jour
+backup|sauvegarde
+password|mot de passe
+username|nom d'utilisateur
+login|connexion
+logout|déconnexion
+profile|profil
+email|courriel
+message|message
+attachment|pièce jointe
+inbox|boîte de réception
+spam|pourriel
+link|lien
+website|site web
+browser|navigateur
+search engine|moteur de recherche
+engineer|ingénieur
+developer|développeur
+code|code
+bug|bogue
+error|erreur
+fix|réparer
+test|test
+network|réseau
+server|serveur
+database|base de données
+cloud|nuage informatique
+storage|stockage
+memory|mémoire
+processor|processeur
+device|appareil
+smartphone|téléphone intelligent
+tablet|tablette
+charger|chargeur
+battery|batterie
+cable|câble
+wireless|sans fil
+connection|connexion réseau
+speed|vitesse
+bandwidth|bande passante
+wifi|wifi
+bluetooth|bluetooth
+display|affichage
+pixel|pixel
+resolution|résolution
+image|image
+photo|photo
+video|vidéo
+audio|audio
+speaker|haut-parleur
+headphones|casque audio
+microphone|microphone
+webcam|webcam
+button|bouton
+icon|icône
+tab|onglet
+click|cliquer
+type|taper
+scroll|faire défiler
+copy|copier
+paste|coller
+cut|couper
+select|sélectionner
+share|partager
+settings|paramètres
+option|option
+feature|fonctionnalité
+tool|outil
+shortcut|raccourci
+notification|notification
+alert|alerte
+warning|avertissement
+virus|virus
+firewall|pare-feu
+encryption|chiffrement
+privacy|confidentialité
+permission|autorisation
+access|accès
+user|utilisateur
+administrator|administrateur
+system|système
+operating system|système d'exploitation
+version|version
+release|version publiée
+startup|démarrage
+crash|plantage
+freeze|blocage
+reboot|redémarrer
+shut down|éteindre
+online|en ligne
+offline|hors ligne
+digital|numérique
+virtual|virtuel
+artificial intelligence|intelligence artificielle
+robot|robot
+algorithm|algorithme
+machine learning|apprentissage automatique
+automation|automatisation
+framework|cadre applicatif
+dashboard|tableau de bord
+interface|interface
+design|conception
+prototype|prototype
+wireframe|maquette
+review|avis
+rating|note
+subscription|abonnement
+trial|essai gratuit
+license|licence
+checkout|paiement en ligne
+cart|panier
+shipping|expédition
+tracking|suivi
+parcel|colis
+location|emplacement
+navigation|navigation
+sensor|capteur
+drone|drone
+smartwatch|montre connectée
+power bank|batterie externe
+plug|prise
+adapter|adaptateur
+`,
+Sport: `
+sport|sport
+football|football
+basketball|basket-ball
+tennis|tennis
+golf|golf
+rugby|rugby
+baseball|baseball
+hockey|hockey
+volleyball|volley-ball
+handball|handball
+swim|nager
+run|courir
+jog|faire du jogging
+walk|marcher
+hike|randonner
+cycle|faire du vélo
+ride|monter à cheval
+jump|sauter
+throw|lancer
+catch|attraper
+kick|botter
+hit|frapper
+score|marquer
+point|point
+match|match
+game|jeu
+player|joueur
+trainer|entraîneur
+squad|équipe
+referee|arbitre
+stadium|stade
+field|terrain
+court|terrain de tennis
+pitch|terrain de football
+track|piste
+gym|salle de sport
+fitness|forme physique
+exercise|exercice
+workout|séance d'entraînement
+practice|entraînement
+warm up|échauffement
+stretch|étirement
+muscle|muscle
+strength|force
+endurance|endurance
+agility|agilité
+flexibility|souplesse
+coordination|coordination
+stamina|résistance
+breath|souffle
+heart|cœur
+health|santé
+injury|blessure
+pain|douleur
+recover|récupérer
+massage|massage
+physio|kinésithérapeute
+diet|régime alimentaire
+nutrition|nutrition
+protein|protéine
+vitamin|vitamine
+hydration|hydratation
+weight|poids
+height|taille
+fit|en forme
+strong|fort
+weak|faible
+fast|rapide
+slow|lent
+win|gagner
+lose|perdre
+draw|match nul
+victory|victoire
+defeat|défaite
+champion|champion
+championship|championnat
+tournament|tournoi
+league|ligue
+cup|coupe
+medal|médaille
+trophy|trophée
+prize|prix
+record|record
+ranking|classement
+qualify|se qualifier
+final|finale
+semi-final|demi-finale
+round|tour
+fixture|rencontre
+opponent|adversaire
+rival|rival
+teammate|coéquipier
+supporter|supporter
+fan|fan
+crowd|foule
+spectator|spectateur
+audience|public
+commentary|commentaire
+broadcast|diffusion
+live|en direct
+highlights|résumé
+signing|recrutement d'un joueur
+sponsorship|sponsoring
+doping|dopage
+fair play|fair-play
+rules|règles
+foul|faute
+penalty|penalty
+free kick|coup franc
+corner|corner
+offside|hors-jeu
+goalkeeper|gardien de but
+defender|défenseur
+midfielder|milieu de terrain
+striker|attaquant
+forward|avant
+back|arrière
+serve|servir
+return|retour
+set|set
+rally|échange
+racket|raquette
+ball|ballon
+basket|panier
+hoop|cerceau
+net|filet
+bat|batte
+club|club
+green|green
+swing|swing
+hole|trou
+ski|ski
+skateboard|planche à roulettes
+snowboard|snowboard
+climb|grimper
+mountaineering|alpinisme
+boxing|boxe
+wrestling|lutte
+judo|judo
+karate|karaté
+yoga|yoga
+dance|danse
+gymnastics|gymnastique
+marathon|marathon
+`,
+Culture: `
+art|art
+music|musique
+song|chanson
+singer|chanteur
+band|groupe de musique
+concert|concert
+festival|festival
+album|album
+instrument|instrument
+guitar|guitare
+piano|piano
+violin|violon
+drums|batterie
+flute|flûte
+orchestra|orchestre
+melody|mélodie
+rhythm|rythme
+lyrics|paroles
+ballet|ballet
+theatre|théâtre
+play|pièce de théâtre
+actor|acteur
+actress|actrice
+stage|scène
+scene|scène
+show|spectacle
+cinema|cinéma
+film|film
+movie|film américain
+director|réalisateur
+producer|producteur
+script|scénario
+character|personnage
+plot|intrigue
+special effects|effets spéciaux
+award|récompense
+ceremony|cérémonie
+gallery|galerie
+painting|peinture
+painter|peintre
+artist|artiste
+sculpture|sculpture
+statue|statue
+portrait|portrait
+landscape|paysage
+masterpiece|chef-d'œuvre
+style|style
+colour|couleur
+canvas|toile
+brush|pinceau
+drawing|dessin
+photography|photographie
+photographer|photographe
+architecture|architecture
+building|bâtiment
+cathedral|cathédrale
+castle|château
+palace|palais
+tower|tour
+ruins|ruines
+heritage|patrimoine
+history|histoire
+ancient|ancien
+modern|moderne
+traditional|traditionnel
+culture|culture
+custom|coutume
+tradition|tradition
+religion|religion
+church|église
+temple|temple
+mosque|mosquée
+belief|croyance
+ritual|rituel
+folklore|folklore
+legend|légende
+myth|mythe
+fairy tale|conte de fées
+novel|roman
+poem|poème
+poet|poète
+writer|écrivain
+author|auteur
+book|livre
+story|histoire
+newspaper|journal
+magazine|magazine
+article|article
+journalist|journaliste
+news|actualités
+press|presse
+headline|titre
+column|chronique
+publish|publier
+editor|éditeur
+edition|édition
+translation|traduction
+literature|littérature
+comedy|comédie
+drama|drame
+horror|horreur
+thriller|thriller
+romance|romance
+fiction|fiction
+biography|biographie
+documentary|documentaire
+series|série
+episode|épisode
+channel|chaîne
+television|télévision
+radio|radio
+podcast|podcast
+streaming|diffusion en continu
+celebrity|célébrité
+famous|célèbre
+talent|talent
+fashion|mode
+designer|créateur de mode
+clothes|vêtements
+collection|collection
+model|mannequin
+photoshoot|séance photo
+makeup|maquillage
+hairstyle|coiffure
+jewellery|bijoux
+fabric|tissu
+pattern|motif
+sewing|couture
+craft|artisanat
+pottery|poterie
+wood|bois
+metal|métal
+glass|verre
+ceramic|céramique
+ornament|ornement
+decoration|décoration
+interior|intérieur
+furniture|meubles
+antique|antiquité
+collector|collectionneur
+auction|enchère
+value|valeur
+rare|rare
+`,
+Familier: `
+home|maison
+house|maison individuelle
+flat|appartement
+apartment|appartement américain
+kitchen|cuisine
+bedroom|chambre
+bathroom|salle de bain
+living room|salon
+garage|garage
+door|porte
+wall|mur
+floor|sol
+roof|toit
+stairs|escaliers
+chair|chaise
+desk|bureau
+bed|lit
+sofa|canapé
+lamp|lampe
+mirror|miroir
+curtain|rideau
+carpet|tapis
+pillow|oreiller
+blanket|couverture
+towel|serviette
+soap|savon
+shampoo|shampooing
+toothbrush|brosse à dents
+toothpaste|dentifrice
+comb|peigne
+razor|rasoir
+perfume|parfum
+shirt|chemise
+trousers|pantalon
+jeans|jean
+dress|robe
+skirt|jupe
+jacket|veste
+coat|manteau
+sweater|pull
+socks|chaussettes
+shoes|chaussures
+boots|bottes
+hat|chapeau
+scarf|écharpe
+gloves|gants
+belt|ceinture
+bag|sac
+purse|sac à main
+wallet|portefeuille
+watch|montre
+ring|bague
+glasses|lunettes
+food|nourriture
+bread|pain
+butter|beurre
+cheese|fromage
+milk|lait
+egg|œuf
+meat|viande
+chicken|poulet
+fish|poisson
+rice|riz
+pasta|pâtes
+soup|soupe
+salad|salade
+fruit|fruit
+apple|pomme
+banana|banane
+orange|orange
+vegetable|légume
+potato|pomme de terre
+tomato|tomate
+onion|oignon
+sugar|sucre
+salt|sel
+pepper|poivre
+oil|huile
+flour|farine
+cake|gâteau
+biscuit|biscuit
+chocolate|chocolat
+ice cream|glace
+snack|en-cas
+recipe|recette
+cook|cuisiner
+bake|faire cuire au four
+fry|faire frire
+boil|faire bouillir
+taste|goût
+delicious|délicieux
+hungry|affamé
+thirsty|assoiffé
+eat|manger
+sip|boire une gorgée
+family|famille
+parents|parents
+mother|mère
+father|père
+brother|frère
+sister|sœur
+son|fils
+daughter|fille
+child|enfant
+baby|bébé
+grandmother|grand-mère
+grandfather|grand-père
+cousin|cousin
+uncle|oncle
+aunt|tante
+nephew|neveu
+niece|nièce
+husband|mari
+wife|épouse
+friend|ami
+neighbour|voisin
+happy|heureux
+sad|triste
+angry|en colère
+tired|fatigué
+bored|ennuyé
+excited|enthousiaste
+nervous|nerveux
+worried|inquiet
+afraid|effrayé
+proud|fier
+surprised|surpris
+confused|confus
+lonely|seul
+kind|gentil
+polite|poli
+rude|impoli
+funny|drôle
+serious|sérieux
+calm|calme
+shy|timide
+brave|courageux
+honest|honnête
+friendly|amical
+lazy|paresseux
+smart|intelligent
+silly|idiot
+love|amour
+`,
+Divers: `
+time|temps
+hour|heure
+minute|minute
+second|seconde
+day|jour
+week|semaine
+month|mois
+year|année
+today|aujourd'hui
+tomorrow|demain
+yesterday|hier
+morning|matin
+afternoon|après-midi
+evening|soir
+midnight|minuit
+noon|midi
+date|date
+calendar|calendrier
+clock|horloge
+early|tôt
+late|tard
+soon|bientôt
+always|toujours
+never|jamais
+often|souvent
+sometimes|parfois
+rarely|rarement
+usually|habituellement
+again|encore
+already|déjà
+still|encore
+yet|pas encore
+first|premier
+last|dernier
+next|prochain
+number|nombre
+one|un
+two|deux
+three|trois
+four|quatre
+five|cinq
+six|six
+seven|sept
+eight|huit
+nine|neuf
+ten|dix
+hundred|cent
+thousand|mille
+million|million
+half|moitié
+quarter|quart
+double|double
+percent|pour cent
+zero|zéro
+red|rouge
+blue|bleu
+yellow|jaune
+black|noir
+white|blanc
+grey|gris
+brown|marron
+pink|rose
+purple|violet
+gold|or
+silver|argent
+shape|forme
+circle|cercle
+square|carré
+triangle|triangle
+line|ligne
+angle|angle
+size|taille
+big|grand
+small|petit
+long|long
+short|court
+tall|haut
+wide|large
+narrow|étroit
+heavy|lourd
+light|léger
+full|plein
+empty|vide
+open|ouvert
+closed|fermé
+new|nouveau
+old|vieux
+young|jeune
+good|bon
+bad|mauvais
+easy|facile
+difficult|difficile
+important|important
+possible|possible
+necessary|nécessaire
+useful|utile
+useless|inutile
+different|différent
+same|même
+similar|similaire
+favourite|préféré
+best|meilleur
+worse|pire
+fog|brouillard
+sky|ciel
+star|étoile
+moon|lune
+earth|terre
+world|monde
+nature|nature
+tree|arbre
+flower|fleur
+grass|herbe
+leaf|feuille
+plant|plante
+seed|graine
+animal|animal
+dog|chien
+cat|chat
+bird|oiseau
+horse|cheval
+cow|vache
+sheep|mouton
+pig|cochon
+rabbit|lapin
+insect|insecte
+bee|abeille
+butterfly|papillon
+snake|serpent
+tiger|tigre
+lion|lion
+elephant|éléphant
+monkey|singe
+bear|ours
+wolf|loup
+fox|renard
+farm|ferme
+countryside|campagne
+hill|colline
+valley|vallée
+desert|désert
+ocean|océan
+wave|vague
+`
+};
+
+/* ============================================================
+   Initialisation des données
+   ============================================================ */
+const GLOSSARY = [];
+{
+  const seen = new Set();
+  for (const [theme, block] of Object.entries(GLOSSARY_RAW)) {
+    for (const line of block.trim().split(/\r?\n/)) {
+      const parts = line.split("|");
+      if (parts.length < 2) continue;
+      const en = parts[0].trim();
+      const fr = parts.slice(1).join("|").trim();
+      if (!en || !fr) continue;
+      const key = en.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      GLOSSARY.push({ en, fr, theme });
+    }
+  }
+  GLOSSARY.sort((a, b) => a.en.localeCompare(b.en));
+}
+const THEMES = ["Affaires", "Voyage", "Informatique", "Sport", "Culture", "Familier", "Divers"];
+
+/* ============================================================
+   Progression (LocalStorage)
+   ============================================================ */
+const STORE = "toeic_a2_progress_v1";
+function defaultState() {
+  return { quizScores: [], wordsSeen: [], gamesPlayed: 0, lastSession: null };
+}
+function loadState() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORE) || "{}");
+    return {
+      quizScores: Array.isArray(raw.quizScores) ? raw.quizScores.filter(n => typeof n === "number") : [],
+      wordsSeen: Array.isArray(raw.wordsSeen) ? raw.wordsSeen : [],
+      gamesPlayed: Number(raw.gamesPlayed) || 0,
+      lastSession: typeof raw.lastSession === "string" ? raw.lastSession : null
+    };
+  } catch (err) {
+    return defaultState();
+  }
+}
+let state = loadState();
+const seenSet = new Set(state.wordsSeen.map(k => String(k).toLowerCase()));
+state.lastSession = new Date().toISOString();
+persist();
+
+function persist() {
+  state.wordsSeen = [...seenSet];
+  try {
+    localStorage.setItem(STORE, JSON.stringify(state));
+  } catch (err) { /* stockage indisponible : la session reste en mémoire */ }
+}
+function markSeen(en) {
+  const key = String(en).toLowerCase();
+  if (!seenSet.has(key)) {
+    seenSet.add(key);
+    persist();
+  }
+}
+
+/* ============================================================
+   Utilitaires
+   ============================================================ */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+function fmtTime(total) {
+  return String(Math.floor(total / 60)).padStart(2, "0") + ":" + String(total % 60).padStart(2, "0");
+}
+
+/* ============================================================
+   Onglets
+   ============================================================ */
+$$(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    $$(".tab").forEach(b => {
+      const on = b === btn;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", String(on));
+    });
+    $$(".panel").forEach(p => p.classList.toggle("active", p.id === btn.dataset.tab));
+    if (btn.dataset.tab === "dashboard") renderDashboard();
+    if (btn.dataset.tab === "glossaire") renderGlossary();
+  });
+});
+
+/* ============================================================
+   Glossaire
+   ============================================================ */
+let glossTheme = "Tous";
+let glossQuery = "";
+const glossBody = $("#glossBody");
+const glossCount = $("#glossCount");
+
+function buildThemeChips() {
+  const wrap = $("#themeChips");
+  wrap.replaceChildren();
+  ["Tous", ...THEMES].forEach(theme => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip" + (theme === glossTheme ? " active" : "");
+    b.textContent = theme;
+    b.dataset.theme = theme;
+    b.addEventListener("click", () => {
+      glossTheme = theme;
+      $$("#themeChips .chip").forEach(c => c.classList.toggle("active", c.dataset.theme === theme));
+      renderGlossary();
+    });
+    wrap.appendChild(b);
+  });
+}
+
+function renderGlossary() {
+  const q = glossQuery.trim().toLowerCase();
+  const rows = GLOSSARY.filter(w =>
+    (glossTheme === "Tous" || w.theme === glossTheme) &&
+    (!q || w.en.toLowerCase().includes(q) || w.fr.toLowerCase().includes(q))
+  );
+  const frag = document.createDocumentFragment();
+  for (const w of rows) {
+    const tr = document.createElement("tr");
+    if (seenSet.has(w.en.toLowerCase())) tr.classList.add("seen");
+    const tdEn = document.createElement("td");
+    tdEn.className = "w-en";
+    tdEn.textContent = w.en;
+    const tdFr = document.createElement("td");
+    tdFr.textContent = w.fr;
+    const tdTheme = document.createElement("td");
+    const tag = document.createElement("span");
+    tag.className = "theme-tag";
+    tag.textContent = w.theme;
+    tdTheme.appendChild(tag);
+    tr.append(tdEn, tdFr, tdTheme);
+    tr.title = "Cliquer pour marquer ce mot comme vu / non vu";
+    tr.addEventListener("click", () => {
+      const key = w.en.toLowerCase();
+      if (seenSet.has(key)) seenSet.delete(key);
+      else seenSet.add(key);
+      tr.classList.toggle("seen", seenSet.has(key));
+      persist();
+    });
+    frag.appendChild(tr);
+  }
+  glossBody.replaceChildren(frag);
+  glossCount.textContent = rows.length + (rows.length > 1 ? " mots affichés" : " mot affiché") + " — " + GLOSSARY.length + " au total";
+}
+
+let glossTimer;
+$("#glossSearch").addEventListener("input", e => {
+  clearTimeout(glossTimer);
+  const value = e.target.value;
+  glossTimer = setTimeout(() => {
+    glossQuery = value;
+    renderGlossary();
+  }, 120);
+});
+
+buildThemeChips();
+renderGlossary();
+
+/* ============================================================
+   Quiz — 22 questions, 10 tirées au sort par partie
+   ============================================================ */
+const QUIZ_BANK = [
+  { q: "The manager asked the assistant to ______ the report by Friday.", o: ["submit", "submits", "submitting", "submission"], a: 0, e: "Après « to », on utilise la base verbale : to submit." },
+  { q: "All employees must ______ their badges at the entrance.", o: ["wear", "wears", "wearing", "worn"], a: 0, e: "Après un modal (must), le verbe reste à la base verbale." },
+  { q: "The new software is ______ than the old one.", o: ["more efficient", "efficient", "most efficient", "efficiency"], a: 0, e: "Comparatif de supériorité : more + adjectif long + than." },
+  { q: "Ms. Lee has worked here ______ 2018.", o: ["since", "for", "during", "from"], a: 0, e: "Since + point de départ précis ; for + durée." },
+  { q: "The shipment will arrive ______ Monday morning.", o: ["on", "in", "at", "by"], a: 0, e: "On s'utilise avec les jours et les dates : on Monday." },
+  { q: "______ the bad weather, the flight was on time.", o: ["Despite", "Although", "However", "Because"], a: 0, e: "Despite + nom (the bad weather). Although demanderait une phrase complète." },
+  { q: "Please ______ the invoice before the end of the month.", o: ["pay", "pays", "paying", "paid"], a: 0, e: "Please + impératif : on utilise la base verbale." },
+  { q: "The proposal ______ by the board last week.", o: ["was approved", "approved", "has approved", "is approving"], a: 0, e: "Voix passive au past simple : was + participe passé." },
+  { q: "If the client calls, ______ him that the order is ready.", o: ["tell", "tells", "telling", "told"], a: 0, e: "Dans une phrase impérative, on utilise la base verbale : tell." },
+  { q: "We are looking forward to ______ from you.", o: ["hearing", "hear", "heard", "hears"], a: 0, e: "Looking forward to + verbe en -ing." },
+  { q: "The company is ______ for a new sales manager.", o: ["looking", "look", "looks", "looked"], a: 0, e: "Présent continu : is + verbe-ing." },
+  { q: "This product is ______ in three colours.", o: ["available", "avail", "availability", "availably"], a: 0, e: "Après be, on utilise l'adjectif : available." },
+  { q: "The meeting has been ______ until next Tuesday.", o: ["postponed", "postponing", "postpone", "postponement"], a: 0, e: "Passif au present perfect : has been + participe passé." },
+  { q: "Passengers ______ to fasten their seat belts.", o: ["are required", "require", "requiring", "requirement"], a: 0, e: "La structure be required to + base verbale exprime l'obligation." },
+  { q: "______ you need any help, please contact the front desk.", o: ["If", "Unless", "Despite", "However"], a: 0, e: "If introduit une condition : « Si vous avez besoin d'aide… »." },
+  { q: "Our team has ______ completed the project.", o: ["already", "yet", "ever", "ago"], a: 0, e: "Already s'utilise dans une phrase affirmative au present perfect." },
+  { q: "The price of the hotel room ______ breakfast.", o: ["includes", "include", "including", "inclusion"], a: 0, e: "Le sujet « the price » est singulier : includes." },
+  { q: "He is responsible ______ training new staff.", o: ["for", "of", "to", "with"], a: 0, e: "Expression fixe : be responsible for." },
+  { q: "The conference will take place ______ the Grand Hotel.", o: ["at", "on", "in", "by"], a: 0, e: "At + lieu précis (un hôtel, une adresse)." },
+  { q: "Neither the manager nor the employees ______ satisfied with the schedule.", o: ["were", "was", "is", "has"], a: 0, e: "Avec neither… nor, le verbe s'accorde avec le sujet le plus proche : employees → were." },
+  { q: "She speaks English ______ than her colleague.", o: ["more fluently", "fluent", "most fluent", "fluency"], a: 0, e: "Comparatif d'un adverbe : more + adverbe + than." },
+  { q: "Customers are asked to ______ their receipts.", o: ["keep", "keeps", "keeping", "kept"], a: 0, e: "Après « to », on utilise la base verbale : keep." }
+];
+
+let quizSet = [];
+let quizIndex = 0;
+let quizPoints = 0;
+let quizAnswered = false;
+let quizAnswerSet = [];
+let quizCurrent = null;
+
+function startQuiz() {
+  quizSet = shuffle([...QUIZ_BANK]).slice(0, 10);
+  quizIndex = 0;
+  quizPoints = 0;
+  $("#quizResult").style.display = "none";
+  $("#quizCard").style.display = "block";
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = quizSet[quizIndex];
+  quizCurrent = q;
+  quizAnswered = false;
+  const opts = q.o.map((text, i) => ({ text, ok: i === q.a }));
+  shuffle(opts);
+  quizAnswerSet = opts;
+
+  $("#quizQuestion").textContent = q.q;
+  $("#quizCounter").textContent = "Question " + (quizIndex + 1) + " / " + quizSet.length;
+  $("#quizScore").textContent = "Score : " + quizPoints;
+  $("#quizProg").style.width = (quizIndex / quizSet.length * 100) + "%";
+
+  const wrap = $("#quizOptions");
+  wrap.replaceChildren();
+  opts.forEach((op, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt";
+    b.textContent = String.fromCharCode(65 + i) + ". " + op.text;
+    b.addEventListener("click", () => answerQuiz(op, b));
+    wrap.appendChild(b);
+  });
+
+  const fb = $("#quizFeedback");
+  fb.classList.remove("show");
+  fb.textContent = "";
+  const next = $("#quizNext");
+  next.style.display = "none";
+}
+
+function answerQuiz(op, btn) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+
+  $$("#quizOptions .opt").forEach((b, i) => {
+    b.disabled = true;
+    if (quizAnswerSet[i].ok) b.classList.add("correct");
+  });
+  if (op.ok) quizPoints++;
+  else btn.classList.add("wrong");
+  $("#quizScore").textContent = "Score : " + quizPoints;
+
+  const correct = quizCurrent.o[quizCurrent.a];
+  const fb = $("#quizFeedback");
+  fb.innerHTML = (op.ok ? "<strong>Correct.</strong>" : "<strong>Incorrect.</strong>") +
+    " Réponse : <strong>" + esc(correct) + "</strong>. " + esc(quizCurrent.e);
+  fb.classList.add("show");
+  $("#quizProg").style.width = ((quizIndex + 1) / quizSet.length * 100) + "%";
+
+  const next = $("#quizNext");
+  next.textContent = quizIndex === quizSet.length - 1 ? "Voir le résultat" : "Question suivante →";
+  next.style.display = "inline-block";
+}
+
+function finishQuiz() {
+  const total = quizSet.length;
+  const pct = Math.round(quizPoints / total * 100);
+  state.quizScores.push(pct);
+  if (state.quizScores.length > 20) state.quizScores = state.quizScores.slice(-20);
+  persist();
+
+  $("#quizCard").style.display = "none";
+  const box = $("#quizResult");
+  box.style.display = "block";
+  const message = pct >= 80 ? "Excellent niveau TOEIC !" : pct >= 50 ? "Bonne base : continuez à réviser." : "Revoyez les fiches, puis retentez votre chance.";
+  box.innerHTML = "<h2>Résultat</h2>" +
+    '<p class="result-score">' + quizPoints + " / " + total + " — " + pct + " %</p>" +
+    '<p class="lead" style="margin-bottom:14px">' + message + "</p>" +
+    '<button class="btn" id="quizRestart" type="button">Rejouer</button>';
+  $("#quizRestart").addEventListener("click", startQuiz);
+}
+
+$("#quizNext").addEventListener("click", () => {
+  if (quizIndex < quizSet.length - 1) {
+    quizIndex++;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+});
+
+/* ============================================================
+   Pendu
+   ============================================================ */
+const HANG_POOL = GLOSSARY.filter(w => /^[A-Za-z]{4,12}$/.test(w.en));
+const LETTERS = "abcdefghijklmnopqrstuvwxyz".split("");
+let hang = null;
+
+const keysWrap = $("#hangKeys");
+LETTERS.forEach(ch => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "key";
+  b.textContent = ch.toUpperCase();
+  b.dataset.letter = ch;
+  b.addEventListener("click", () => guessLetter(ch));
+  keysWrap.appendChild(b);
+});
+
+function newHangman() {
+  const pool = HANG_POOL.length ? HANG_POOL : GLOSSARY;
+  const w = pool[Math.floor(Math.random() * pool.length)];
+  hang = {
+    word: w.en.toLowerCase(),
+    display: w.en,
+    hint: w.fr,
+    theme: w.theme,
+    guessed: new Set(),
+    wrong: 0,
+    over: false,
+    win: false
+  };
+  renderHangman();
+}
+
+function renderHangman() {
+  const shown = hang.display.split("").map(ch => {
+    if (ch === " ") return " ";
+    return hang.guessed.has(ch.toLowerCase()) ? ch : "_";
+  }).join(" ");
+  $("#hangWord").textContent = shown;
+  $("#hangHint").textContent = "Indice : " + hang.hint + " · " + hang.theme;
+
+  let msg;
+  if (hang.over && hang.win) msg = "Gagné ! Le mot était « " + hang.display + " ».";
+  else if (hang.over) msg = "Perdu — le mot était « " + hang.display + " ».";
+  else msg = "Essais restants : " + (6 - hang.wrong) + " / 6";
+  $("#hangMsg").textContent = msg;
+
+  $$("#hangKeys .key").forEach(b => {
+    const used = hang.guessed.has(b.dataset.letter);
+    b.disabled = used || hang.over;
+    b.classList.toggle("used", used);
+  });
+
+  $$("#jeux .gallows [data-part]").forEach(el => {
+    el.classList.toggle("hidden", Number(el.dataset.part) > hang.wrong);
+  });
+}
+
+function guessLetter(ch) {
+  if (!hang || hang.over || hang.guessed.has(ch)) return;
+  hang.guessed.add(ch);
+  if (!hang.word.includes(ch)) hang.wrong++;
+
+  const complete = hang.word.split("").every(c => c === " " || hang.guessed.has(c));
+  if (complete) {
+    hang.over = true;
+    hang.win = true;
+    finishHangman();
+  } else if (hang.wrong >= 6) {
+    hang.over = true;
+    hang.win = false;
+    finishHangman();
+  }
+  renderHangman();
+}
+
+function finishHangman() {
+  state.gamesPlayed = (Number(state.gamesPlayed) || 0) + 1;
+  markSeen(hang.display);
+  persist();
+}
+
+$("#hangReset").addEventListener("click", newHangman);
+
+/* ============================================================
+   Memory — 8 paires EN/FR
+   ============================================================ */
+const memoGrid = $("#memoGrid");
+let memo = null;
+
+function newMemory() {
+  if (memo && memo.timer) clearInterval(memo.timer);
+  let pool = GLOSSARY.filter(w => /^[A-Za-z]{4,11}$/.test(w.en) && w.fr.length <= 18);
+  if (pool.length < 8) pool = GLOSSARY.filter(w => /^[A-Za-z ]{4,16}$/.test(w.en));
+  shuffle(pool);
+  const picked = pool.slice(0, 8);
+
+  const deck = [];
+  picked.forEach((w, i) => {
+    deck.push({ pair: i, text: w.en, en: w.en });
+    deck.push({ pair: i, text: w.fr, en: w.en });
+  });
+  shuffle(deck);
+
+  memo = { deck, first: null, lock: false, moves: 0, matched: 0, seconds: 0, started: false, timer: null, done: false };
+  $("#memoMoves").textContent = "0";
+  $("#memoTime").textContent = "00:00";
+  $("#memoPairs").textContent = "0";
+  $("#memoMsg").textContent = "Retourne deux cartes pour associer le mot anglais à sa traduction.";
+
+  memoGrid.replaceChildren();
+  deck.forEach((card, idx) => {
+    const el = document.createElement("button");
+    el.type = "button";
+    el.className = "mcard";
+    el.dataset.idx = String(idx);
+    el.setAttribute("aria-label", "Carte face cachée");
+    el.innerHTML = '<span class="inner"><span class="mface mfront">?</span><span class="mface mback">' + esc(card.text) + "</span></span>";
+    el.addEventListener("click", () => flipCard(idx, el));
+    memoGrid.appendChild(el);
+  });
+}
+
+function startMemoTimer() {
+  if (!memo || memo.started) return;
+  memo.started = true;
+  const m = memo;
+  m.timer = setInterval(() => {
+    if (memo !== m || m.done) return;
+    m.seconds++;
+    $("#memoTime").textContent = fmtTime(m.seconds);
+  }, 1000);
+}
+
+function flipCard(idx, el) {
+  if (!memo || memo.lock || memo.done) return;
+  if (el.classList.contains("flipped") || el.classList.contains("matched")) return;
+  startMemoTimer();
+  el.classList.add("flipped");
+
+  const m = memo;
+  if (m.first === null) {
+    m.first = idx;
+    return;
+  }
+  const a = m.first;
+  const b = idx;
+  if (a === b) return;
+  m.first = null;
+  m.moves++;
+  $("#memoMoves").textContent = m.moves;
+
+  const ca = m.deck[a];
+  const cb = m.deck[b];
+  if (ca.pair === cb.pair) {
+    el.classList.add("matched");
+    const elA = memoGrid.querySelector('[data-idx="' + a + '"]');
+    if (elA) elA.classList.add("matched");
+    m.matched++;
+    markSeen(ca.en);
+    $("#memoPairs").textContent = m.matched;
+    if (m.matched === 8) endMemory(m);
+  } else {
+    m.lock = true;
+    setTimeout(() => {
+      if (memo !== m) return;
+      const elA = memoGrid.querySelector('[data-idx="' + a + '"]');
+      const elB = memoGrid.querySelector('[data-idx="' + b + '"]');
+      if (elA) elA.classList.remove("flipped");
+      if (elB) elB.classList.remove("flipped");
+      m.lock = false;
+    }, 650);
+  }
+}
+
+function endMemory(m) {
+  m.done = true;
+  if (m.timer) {
+    clearInterval(m.timer);
+    m.timer = null;
+  }
+  state.gamesPlayed = (Number(state.gamesPlayed) || 0) + 1;
+  persist();
+  $("#memoMsg").textContent = "Bravo ! 8 paires en " + fmtTime(m.seconds) + " et " + m.moves + " coups.";
+}
+
+$("#memoReset").addEventListener("click", newMemory);
+
+/* ============================================================
+   Dashboard
+   ============================================================ */
+function renderDashboard() {
+  const scores = state.quizScores;
+  const avg = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null;
+  $("#statQuiz").textContent = avg === null ? "—" : avg + " %";
+  $("#statQuizSub").textContent = scores.length ? scores.length + " quiz enregistré" + (scores.length > 1 ? "s" : "") : "Aucun quiz terminé";
+  $("#statWords").textContent = String(seenSet.size);
+  $("#statWordsSub").textContent = "sur " + GLOSSARY.length + " mots";
+  $("#statGames").textContent = String(Number(state.gamesPlayed) || 0);
+
+  let session = "—";
+  let sessionSub = "\u00a0";
+  if (state.lastSession) {
+    const d = new Date(state.lastSession);
+    if (!isNaN(d.getTime())) {
+      session = d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" });
+      sessionSub = d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    }
+  }
+  $("#statSession").textContent = session;
+  $("#statSessionSub").textContent = sessionSub;
+
+  const pct = Math.min(100, Math.round(seenSet.size / GLOSSARY.length * 100));
+  const wordCount = seenSet.size;
+  const wordLabel = wordCount === 0 ? "mot vu" : wordCount === 1 ? "mot vu" : "mots vus";
+  $("#dashWordsText").textContent = wordCount + " " + wordLabel + " sur " + GLOSSARY.length + " (" + pct + " %).";
+  $("#dashWordsBar").style.width = pct + "%";
+}
+
+$("#resetProgress").addEventListener("click", () => {
+  if (!confirm("Réinitialiser le score des quiz, les mots vus et les parties jouées ?")) return;
+  state = defaultState();
+  seenSet.clear();
+  try { localStorage.removeItem(STORE); } catch (err) {}
+  state.lastSession = new Date().toISOString();
+  persist();
+  renderDashboard();
+  renderGlossary();
+});
+
+/* ============================================================
+   Démarrage
+   ============================================================ */
+startQuiz();
+newHangman();
+newMemory();
+renderDashboard();
+</script>
+</body>
+</html>
