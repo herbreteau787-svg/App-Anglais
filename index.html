@@ -209,6 +209,63 @@ tbody tr.seen .w-en::after{content:" ✓";color:var(--ok);font-size:.8em}
   .tablewrap thead th:last-child,.tablewrap tbody td:last-child{padding-left:5px;padding-right:5px}
   .theme-tag{white-space:normal}
 }
+
+/* ---------- Simulateur ---------- */
+.sim-rules{margin:0 0 16px;padding-left:20px;color:var(--muted);font-size:.86rem;line-height:1.7}
+.sim-rules li{margin:2px 0}
+.sim-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.82rem;color:var(--muted);margin-bottom:8px}
+.sim-timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:.95rem;color:var(--accent);background:rgba(10,15,30,.65);border:1px solid var(--card-line);border-radius:8px;padding:4px 10px;white-space:nowrap}
+.sim-timer.warn{color:var(--bad);border-color:rgba(248,113,113,.45)}
+.sim-opt{margin-top:8px}
+.sim-opt.selected{border-color:var(--accent);background:rgba(56,189,248,.14);color:#fff}
+#simNext{margin-top:14px}
+.sim-result-score{font-size:clamp(2.2rem,8vw,3.2rem);font-weight:700;color:var(--accent);line-height:1;margin:4px 0 10px;font-variant-numeric:tabular-nums}
+.sim-range{font-size:.95rem;color:var(--muted);margin:0 0 12px}
+.sim-range strong{color:var(--ok)}
+
+/* ---------- Faux amis ---------- */
+.fa-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.fa-count{font-size:.78rem;color:var(--muted);margin-left:auto}
+.fa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.fa-card{display:flex;flex-direction:column;gap:5px;text-align:left;background:var(--card);border:1px solid var(--card-line);border-radius:16px;padding:14px;box-shadow:var(--shadow);color:var(--text);font:inherit;cursor:pointer}
+.fa-card:hover{border-color:rgba(56,189,248,.45)}
+.fa-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fa-card.known{border-color:rgba(52,211,153,.45);background:#122531}
+.fa-fr{font-size:1.02rem;font-weight:700;color:#f1f5f9}
+.fa-row{display:flex;gap:7px;align-items:baseline;font-size:.85rem;line-height:1.4}
+.fa-mark{flex:0 0 auto}
+.fa-wrong{color:var(--bad)}
+.fa-correct{color:var(--ok)}
+.fa-ex{font-size:.78rem;color:var(--muted);font-style:italic;margin-top:2px}
+.fa-state{font-size:.64rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-top:5px}
+.fa-card.known .fa-state{color:var(--ok)}
+
+/* ---------- Chrono Vocab / Vrai ou Faux ---------- */
+.chrono-word,.tf-word{font-size:1.3rem;font-weight:700;color:#f1f5f9;margin:0 0 10px;min-height:1.5em;line-height:1.3}
+.tf-word{color:var(--accent);margin-bottom:2px}
+.tf-trans{font-size:1rem;color:#f1f5f9;margin:0 0 14px;min-height:1.5em}
+.chrono-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.chrono-opt{background:#172035;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:10px;font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;text-align:left}
+.chrono-opt:hover:not(:disabled){border-color:rgba(56,189,248,.45);background:#1b2a42}
+.chrono-opt.correct{border-color:var(--ok);background:#0c2a22}
+.chrono-opt.wrong{border-color:var(--bad);background:#2a1215}
+.chrono-opt:disabled{cursor:default}
+.chrono-msg{font-size:.8rem;color:var(--muted);margin:0 0 10px;min-height:1.2em}
+.chrono-msg.ok{color:var(--ok)}
+.chrono-msg.bad{color:var(--bad)}
+.tf-btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.tf-btn{flex:1 1 120px}
+.tf-btn.correct{background:var(--ok);color:#0a0f1e}
+.tf-btn.wrong{background:var(--bad);color:#0a0f1e}
+.tf-btn:disabled{opacity:.6}
+@media (max-width:600px){
+  .fa-grid{grid-template-columns:1fr}
+  .fa-count{margin-left:0;flex-basis:100%}
+}
+@media (max-width:480px){
+  .chrono-opts{grid-template-columns:1fr}
+  .sim-timer{font-size:.85rem}
+}
 </style>
 </head>
 <body>
@@ -221,6 +278,8 @@ tbody tr.seen .w-en::after{content:" ✓";color:var(--ok);font-size:.8em}
     <button class="tab active" role="tab" aria-selected="true" data-tab="fiches" id="tab-fiches">Fiches</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="glossaire" id="tab-glossaire">Glossaire</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="quiz" id="tab-quiz">Quiz</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="simulateur" id="tab-simulateur">Simulateur</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="fauxamis" id="tab-fauxamis">Faux Amis</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="jeux" id="tab-jeux">Jeux</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="dashboard" id="tab-dashboard">Dashboard</button>
   </nav>
@@ -449,9 +508,48 @@ tbody tr.seen .w-en::after{content:" ✓";color:var(--ok);font-size:.8em}
   </div>
   <div class="card" id="quizResult" style="display:none"></div>
 </section>
+
+<section class="panel" id="simulateur" role="tabpanel" aria-labelledby="tab-simulateur">
+  <h1>Simulateur TOEIC</h1>
+  <p class="lead">Examen blanc : 30 questions en 45 minutes. Aucune correction pendant l'épreuve — le score et une estimation TOEIC s'affichent à la fin.</p>
+  <div class="card" id="simIntro">
+    <h2>Prêt pour le test ?</h2>
+    <ul class="sim-rules">
+      <li>30 questions de grammaire et de vocabulaire (format Part 5).</li>
+      <li>45 minutes au compteur, soumission automatique à 00:00.</li>
+      <li>Une seule réponse par question, sans retour en arrière.</li>
+      <li>Le résultat est enregistré dans votre navigateur.</li>
+    </ul>
+    <button class="btn" id="simStart" type="button">Démarrer le simulateur</button>
+  </div>
+  <div class="card" id="simExam" style="display:none">
+    <div class="sim-top">
+      <span id="simCounter">Question 1 / 30</span>
+      <span class="sim-timer" id="simTimer">45:00</span>
+    </div>
+    <div class="progress"><div id="simProg"></div></div>
+    <p class="qtext" id="simQuestion"></p>
+    <div id="simOptions"></div>
+    <button class="btn" id="simNext" type="button" disabled>Question suivante →</button>
+  </div>
+  <div class="card" id="simResult" style="display:none"></div>
+</section>
+
+<section class="panel" id="fauxamis" role="tabpanel" aria-labelledby="tab-fauxamis">
+  <h1>Faux Amis</h1>
+  <p class="lead">60 pièges classiques entre le français et l'anglais. Cliquez sur une carte pour la marquer comme connue (ou pour la retirer).</p>
+  <div class="fa-toolbar" id="faFilters">
+    <button class="chip active" type="button" data-filter="all">Tous</button>
+    <button class="chip" type="button" data-filter="learning">À apprendre</button>
+    <button class="chip" type="button" data-filter="known">Connus</button>
+    <span class="fa-count" id="faCount"></span>
+  </div>
+  <div class="fa-grid" id="faGrid"></div>
+</section>
+
 <section class="panel" id="jeux" role="tabpanel" aria-labelledby="tab-jeux">
   <h1>Jeux</h1>
-  <p class="lead">Deux jeux rapides pour mémoriser le vocabulaire du glossaire.</p>
+  <p class="lead">Quatre jeux rapides pour mémoriser le vocabulaire du glossaire.</p>
   <div class="games">
     <div class="card game">
       <h2>Pendu</h2>
@@ -491,6 +589,37 @@ tbody tr.seen .w-en::after{content:" ✓";color:var(--ok);font-size:.8em}
       <p class="memo-msg" id="memoMsg" aria-live="polite"></p>
       <button class="btn secondary" id="memoReset" type="button">Nouvelle partie</button>
     </div>
+
+    <div class="card game">
+      <h2>Chrono Vocab</h2>
+      <p class="lead">10 mots en 60 secondes. Choisissez la bonne traduction : +1 point, et +1 bonus si vous répondez en moins de 5 secondes.</p>
+      <div class="memo-stats">
+        <span>Temps : <strong id="chronoTime">01:00</strong></span>
+        <span>Score : <strong id="chronoScore">0</strong></span>
+        <span>Mot : <strong id="chronoCount">0</strong>/10</span>
+      </div>
+      <p class="chrono-word" id="chronoWord">Prêt ?</p>
+      <div class="chrono-opts" id="chronoOptions"></div>
+      <p class="chrono-msg" id="chronoMsg" aria-live="polite"></p>
+      <button class="btn secondary" id="chronoStart" type="button">Démarrer</button>
+    </div>
+
+    <div class="card game">
+      <h2>Vrai ou Faux</h2>
+      <p class="lead">10 manches : la traduction proposée est-elle correcte ? Répondez Vrai ou Faux, la bonne réponse s'affiche aussitôt.</p>
+      <div class="memo-stats">
+        <span>Manche : <strong id="tfCount">0</strong>/10</span>
+        <span>Score : <strong id="tfScore">0</strong></span>
+      </div>
+      <p class="tf-word" id="tfWord">Prêt ?</p>
+      <p class="tf-trans" id="tfTrans"></p>
+      <div class="tf-btns">
+        <button class="btn tf-btn" id="tfTrue" type="button" disabled>Vrai</button>
+        <button class="btn tf-btn" id="tfFalse" type="button" disabled>Faux</button>
+      </div>
+      <p class="chrono-msg" id="tfMsg" aria-live="polite"></p>
+      <button class="btn secondary" id="tfStart" type="button">Démarrer</button>
+    </div>
   </div>
 </section>
 
@@ -511,7 +640,7 @@ tbody tr.seen .w-en::after{content:" ✓";color:var(--ok);font-size:.8em}
     <div class="stat">
       <p class="label">Parties jouées</p>
       <p class="value" id="statGames">0</p>
-      <p class="sub">Pendu + Memory</p>
+      <p class="sub">Tous les jeux</p>
     </div>
     <div class="stat">
       <p class="label">Dernière session</p>
@@ -1580,7 +1709,10 @@ const THEMES = ["Affaires", "Voyage", "Informatique", "Sport", "Culture", "Famil
    ============================================================ */
 const STORE = "toeic_a2_progress_v1";
 function defaultState() {
-  return { quizScores: [], wordsSeen: [], gamesPlayed: 0, lastSession: null };
+  return {
+    quizScores: [], wordsSeen: [], gamesPlayed: 0, lastSession: null,
+    simulator: null, fauxAmisSeen: [], chrono: null, trueFalse: null
+  };
 }
 function loadState() {
   try {
@@ -1589,7 +1721,11 @@ function loadState() {
       quizScores: Array.isArray(raw.quizScores) ? raw.quizScores.filter(n => typeof n === "number") : [],
       wordsSeen: Array.isArray(raw.wordsSeen) ? raw.wordsSeen : [],
       gamesPlayed: Number(raw.gamesPlayed) || 0,
-      lastSession: typeof raw.lastSession === "string" ? raw.lastSession : null
+      lastSession: typeof raw.lastSession === "string" ? raw.lastSession : null,
+      simulator: raw.simulator && typeof raw.simulator === "object" ? raw.simulator : null,
+      fauxAmisSeen: Array.isArray(raw.fauxAmisSeen) ? raw.fauxAmisSeen.map(String) : [],
+      chrono: raw.chrono && typeof raw.chrono === "object" ? raw.chrono : null,
+      trueFalse: raw.trueFalse && typeof raw.trueFalse === "object" ? raw.trueFalse : null
     };
   } catch (err) {
     return defaultState();
@@ -1722,7 +1858,7 @@ buildThemeChips();
 renderGlossary();
 
 /* ============================================================
-   Quiz — 22 questions, 10 tirées au sort par partie
+   Quiz — 120 questions, 10 tirées au sort par partie
    ============================================================ */
 const QUIZ_BANK = [
   { q: "The manager asked the assistant to ______ the report by Friday.", o: ["submit", "submits", "submitting", "submission"], a: 0, e: "Après « to », on utilise la base verbale : to submit." },
@@ -1746,7 +1882,105 @@ const QUIZ_BANK = [
   { q: "The conference will take place ______ the Grand Hotel.", o: ["at", "on", "in", "by"], a: 0, e: "At + lieu précis (un hôtel, une adresse)." },
   { q: "Neither the manager nor the employees ______ satisfied with the schedule.", o: ["were", "was", "is", "has"], a: 0, e: "Avec neither… nor, le verbe s'accorde avec le sujet le plus proche : employees → were." },
   { q: "She speaks English ______ than her colleague.", o: ["more fluently", "fluent", "most fluent", "fluency"], a: 0, e: "Comparatif d'un adverbe : more + adverbe + than." },
-  { q: "Customers are asked to ______ their receipts.", o: ["keep", "keeps", "keeping", "kept"], a: 0, e: "Après « to », on utilise la base verbale : keep." }
+  { q: "Customers are asked to ______ their receipts.", o: ["keep", "keeps", "keeping", "kept"], a: 0, e: "Après « to », on utilise la base verbale : keep." },
+  { q: "The receptionist ______ the guests warmly yesterday.", o: ["greeted", "greet", "greeting", "greets"], a: 0, e: "Past simple : action terminée hier → greeted." },
+  { q: "Our office ______ on the third floor.", o: ["is located", "locates", "locating", "location"], a: 0, e: "Voix passive : be + participe passé (is located)." },
+  { q: "You ______ smoke in the building.", o: ["must not", "don't have to", "shouldn't have", "needn't"], a: 0, e: "Must not exprime une interdiction ; don't have to = absence d'obligation." },
+  { q: "I have been waiting ______ two hours.", o: ["for", "since", "during", "ago"], a: 0, e: "For + durée (two hours) ; since + point de départ." },
+  { q: "The report ______ by the intern tomorrow.", o: ["will be written", "will write", "is writing", "writes"], a: 0, e: "Futur passif : will be + participe passé." },
+  { q: "______ she was tired, she finished the task.", o: ["Although", "Despite", "However", "Because of"], a: 0, e: "Although + sujet + verbe ; despite et because of se construisent avec un nom." },
+  { q: "Please send us the documents ______ possible.", o: ["as soon as", "as soon", "soon as", "so soon"], a: 0, e: "Expression fixe : as soon as possible." },
+  { q: "The number of visitors ______ increasing every year.", o: ["is", "are", "were", "have"], a: 0, e: "The number of + nom pluriel → verbe singulier." },
+  { q: "She is interested ______ learning Chinese.", o: ["in", "on", "at", "for"], a: 0, e: "Expression : be interested in + -ing." },
+  { q: "We need to ______ a decision before noon.", o: ["make", "do", "take", "have"], a: 0, e: "Collocation : make a decision." },
+  { q: "The equipment ______ delivered yesterday.", o: ["was", "were", "have", "has"], a: 0, e: "Equipment est indénombrable et singulier → was." },
+  { q: "He suggested ______ the meeting to Friday.", o: ["moving", "to move", "move", "moved"], a: 0, e: "Suggest + verbe en -ing." },
+  { q: "This is the restaurant ______ we had dinner last night.", o: ["where", "which", "who", "whose"], a: 0, e: "Where remplace un lieu." },
+  { q: "The manager, ______ assistant is on leave, will attend the call.", o: ["whose", "who", "which", "whom"], a: 0, e: "Whose exprime la possession." },
+  { q: "If I ______ more time, I would travel.", o: ["had", "have", "will have", "having"], a: 0, e: "Conditionnel : if + past simple, would + base verbale." },
+  { q: "The goods will be shipped ______ the end of the week.", o: ["by", "until", "since", "during"], a: 0, e: "By + échéance = au plus tard." },
+  { q: "Neither of the candidates ______ the required experience.", o: ["has", "have", "are", "were"], a: 0, e: "Neither of + pluriel → verbe singulier." },
+  { q: "We are looking for someone who ______ Spanish fluently.", o: ["speaks", "speak", "speaking", "spoke"], a: 0, e: "Someone est singulier → speaks." },
+  { q: "The company ______ a new product last month.", o: ["launched", "launch", "has launched", "launching"], a: 0, e: "Past simple avec last month." },
+  { q: "Please ______ your seat belt during take-off.", o: ["fasten", "fastens", "fastening", "fastened"], a: 0, e: "Impératif : base verbale." },
+  { q: "The meeting was ______ because the manager was ill.", o: ["cancelled", "cancel", "cancelling", "cancellation"], a: 0, e: "Voix passive : was + participe passé." },
+  { q: "I would rather ______ at home tonight.", o: ["stay", "to stay", "staying", "stayed"], a: 0, e: "Would rather + base verbale." },
+  { q: "Each employee ______ a training session every year.", o: ["attends", "attend", "attending", "attended"], a: 0, e: "Each + nom singulier → verbe singulier." },
+  { q: "There ______ a few problems with the new system.", o: ["are", "is", "was", "has"], a: 0, e: "A few problems est pluriel → are." },
+  { q: "She apologized ______ being late.", o: ["for", "of", "to", "with"], a: 0, e: "Apologize for + -ing." },
+  { q: "The brochure ______ all the details of the tour.", o: ["contains", "contain", "containing", "contained"], a: 0, e: "Sujet singulier the brochure → contains." },
+  { q: "We have not received the payment ______.", o: ["yet", "already", "still", "ever"], a: 0, e: "Yet s'utilise dans une phrase négative au present perfect." },
+  { q: "He is used to ______ early.", o: ["waking up", "wake up", "woke up", "wakes up"], a: 0, e: "Be used to + verbe en -ing." },
+  { q: "The new policy will ______ effect next month.", o: ["take", "make", "do", "get"], a: 0, e: "Collocation : take effect." },
+  { q: "The supervisor recommended that the meeting ______ postponed.", o: ["be", "is", "was", "being"], a: 0, e: "Subjonctif après recommend that : base verbale be." },
+  { q: "The shipment is expected to arrive ______ Tuesday.", o: ["on", "in", "at", "to"], a: 0, e: "On + jour de la semaine." },
+  { q: "Could you ______ me the way to the station?", o: ["tell", "say", "speak", "talk"], a: 0, e: "Tell someone the way ; say ne prend pas de complément de personne." },
+  { q: "The company's profits have ______ significantly.", o: ["increased", "increase", "increasing", "increases"], a: 0, e: "Present perfect : have + participe passé." },
+  { q: "This is the same model ______ the one we bought.", o: ["as", "than", "that", "like"], a: 0, e: "Structure : the same … as." },
+  { q: "We should ______ everyone before we start the meeting.", o: ["wait for", "wait", "expect", "await for"], a: 0, e: "Wait for + personne." },
+  { q: "The manager was pleased ______ the results.", o: ["with", "of", "for", "at"], a: 0, e: "Expression : be pleased with." },
+  { q: "All applications must be ______ by 5 p.m.", o: ["submitted", "submit", "submitting", "submission"], a: 0, e: "Passif : be + participe passé." },
+  { q: "She has been working here ______ she graduated.", o: ["since", "for", "during", "from"], a: 0, e: "Since + point de départ (she graduated)." },
+  { q: "The hotel offers a wide ______ of services.", o: ["range", "ranges", "ranging", "ranged"], a: 0, e: "A wide range of + nom." },
+  { q: "We will inform you as soon as the results ______ available.", o: ["are", "will be", "were", "have"], a: 0, e: "Après as soon as, on utilise le présent pour exprimer le futur." },
+  { q: "The invoice ______ to the wrong address.", o: ["was sent", "sent", "sends", "sending"], a: 0, e: "Passif : was + participe passé." },
+  { q: "He is responsible for ______ the team.", o: ["managing", "manage", "managed", "management"], a: 0, e: "Responsible for + verbe en -ing." },
+  { q: "There has been a significant ______ in sales.", o: ["increase", "increased", "increasing", "increasingly"], a: 0, e: "Après a significant, on utilise le nom increase." },
+  { q: "Please let me ______ when you arrive.", o: ["know", "to know", "knowing", "known"], a: 0, e: "Let + base verbale." },
+  { q: "The conference room is ______ for the presentation.", o: ["available", "avail", "availability", "availably"], a: 0, e: "Adjectif après be : available." },
+  { q: "I look forward to ______ you next week.", o: ["seeing", "see", "saw", "seen"], a: 0, e: "Look forward to + verbe en -ing." },
+  { q: "The project was completed ______ schedule.", o: ["ahead of", "before of", "in front", "ahead"], a: 0, e: "Expression : ahead of schedule." },
+  { q: "She is the most ______ candidate for the job.", o: ["qualified", "qualify", "qualification", "qualifying"], a: 0, e: "Adjectif : the most qualified." },
+  { q: "We must ______ the deadline.", o: ["meet", "make", "do", "reach to"], a: 0, e: "Collocation : meet a deadline." },
+  { q: "The technician ______ the machine when the power went off.", o: ["was repairing", "repairs", "has repaired", "repair"], a: 0, e: "Past continuous pour une action en cours interrompue." },
+  { q: "If the weather ______ good, we will visit the clients.", o: ["is", "will be", "were", "would be"], a: 0, e: "Condition réelle : if + present simple, will + base verbale." },
+  { q: "The instructions are ______ on the website.", o: ["available", "availability", "avail", "availably"], a: 0, e: "Adjectif après be : available." },
+  { q: "He has ______ experience in marketing.", o: ["extensive", "extension", "extend", "extensively"], a: 0, e: "Adjectif + nom : extensive experience." },
+  { q: "The company ______ its headquarters to Paris in 2020.", o: ["moved", "move", "moving", "movement"], a: 0, e: "Past simple : moved (2020)." },
+  { q: "Please contact us if you ______ any questions.", o: ["have", "has", "will have", "had"], a: 0, e: "If + present simple." },
+  { q: "The report provides ______ information about the market.", o: ["detailed", "detail", "details", "detailing"], a: 0, e: "Adjectif : detailed information." },
+  { q: "Our prices are ______ than those of our competitors.", o: ["lower", "low", "lowest", "lowly"], a: 0, e: "Comparatif : lower than." },
+  { q: "The meeting will be held ______ the first floor.", o: ["on", "at", "in", "to"], a: 0, e: "On + étage." },
+  { q: "She was promoted ______ senior manager.", o: ["to", "as", "for", "at"], a: 0, e: "Promote someone to + poste." },
+  { q: "The password ______ be at least eight characters long.", o: ["must", "can", "may", "would"], a: 0, e: "Obligation : must." },
+  { q: "We are considering ______ a new supplier.", o: ["changing", "to change", "change", "changed"], a: 0, e: "Consider + verbe en -ing." },
+  { q: "The audience was ______ by the presentation.", o: ["impressed", "impress", "impressing", "impression"], a: 0, e: "Passif : was + participe passé." },
+  { q: "It is ______ to book your ticket in advance.", o: ["advisable", "advise", "advice", "advisedly"], a: 0, e: "Adjectif : advisable." },
+  { q: "The goods were delivered ______ time.", o: ["on", "in", "at", "by"], a: 0, e: "On time = à l'heure." },
+  { q: "The manager asked me ______ the figures.", o: ["to check", "check", "checking", "checked"], a: 0, e: "Ask someone to + base verbale." },
+  { q: "There were ______ people at the trade fair.", o: ["many", "much", "a lot", "a great deal"], a: 0, e: "Many + nom dénombrable pluriel." },
+  { q: "She has little ______ of the new software.", o: ["knowledge", "know", "known", "knowing"], a: 0, e: "Nom : knowledge." },
+  { q: "The client wants the proposal ______ by Monday.", o: ["finished", "finish", "finishing", "to finish"], a: 0, e: "Want something + participe passé (passif)." },
+  { q: "We offer a ______ discount for bulk orders.", o: ["special", "specially", "speciality", "specialize"], a: 0, e: "Adjectif : special." },
+  { q: "The train ______ at 7:30 every morning.", o: ["leaves", "leave", "leaving", "left"], a: 0, e: "Present simple pour un horaire." },
+  { q: "I am writing ______ response to your advertisement.", o: ["in", "for", "to", "with"], a: 0, e: "Expression : in response to." },
+  { q: "The company aims ______ reduce its carbon footprint.", o: ["to", "for", "at", "in"], a: 0, e: "Aim to + base verbale." },
+  { q: "He was ______ for the position because of his experience.", o: ["selected", "select", "selecting", "selection"], a: 0, e: "Passif : was + participe passé." },
+  { q: "The contract ______ signed by both parties yesterday.", o: ["was", "were", "is", "has"], a: 0, e: "Sujet singulier the contract → was." },
+  { q: "Could you please ______ the attached file?", o: ["review", "reviews", "reviewing", "reviewed"], a: 0, e: "Could you please + base verbale." },
+  { q: "The office is ______ walking distance of the station.", o: ["within", "in", "at", "inside"], a: 0, e: "Expression : within walking distance." },
+  { q: "We apologize for the ______ caused by the delay.", o: ["inconvenience", "inconvenient", "inconveniently", "inconveniences"], a: 0, e: "Nom : inconvenience." },
+  { q: "The team ______ on the project for six months.", o: ["has been working", "have been working", "is working", "works"], a: 0, e: "Team est un collectif singulier → has been working." },
+  { q: "This software is ______ to use than the previous version.", o: ["easier", "easy", "easiest", "easily"], a: 0, e: "Comparatif : easier than." },
+  { q: "Please ensure that all lights ______ off before leaving.", o: ["are turned", "turn", "turning", "turned"], a: 0, e: "Passif : are turned off." },
+  { q: "The director will ______ the new employees tomorrow.", o: ["address", "addresses", "addressing", "addressed"], a: 0, e: "Après will, base verbale." },
+  { q: "We have decided ______ the contract.", o: ["to renew", "renewing", "renew", "renewed"], a: 0, e: "Decide to + base verbale." },
+  { q: "The store is open ______ 9 a.m. and 7 p.m.", o: ["between", "from", "among", "during"], a: 0, e: "Structure : between … and …" },
+  { q: "Her presentation was ______ than his.", o: ["more convincing", "convincing", "most convincing", "convince"], a: 0, e: "Comparatif : more convincing than." },
+  { q: "The applicants must submit two ______ letters.", o: ["reference", "refer", "referring", "referenced"], a: 0, e: "Nom composé : reference letters." },
+  { q: "The flight was delayed ______ heavy snow.", o: ["because of", "although", "however", "despite of"], a: 0, e: "Because of + nom." },
+  { q: "The manager insisted ______ checking every detail.", o: ["on", "in", "at", "for"], a: 0, e: "Insist on + verbe en -ing." },
+  { q: "The new employee quickly ______ to the team.", o: ["adapted", "adapt", "adapting", "adaptation"], a: 0, e: "Past simple : adapted." },
+  { q: "We are ______ to announce the launch of our new service.", o: ["pleased", "please", "pleasing", "pleasure"], a: 0, e: "Be pleased to + base verbale." },
+  { q: "The information ______ confidential.", o: ["is", "are", "were", "be"], a: 0, e: "Information est indénombrable et singulier → is." },
+  { q: "Please ______ the form and return it to us.", o: ["complete", "completes", "completing", "completion"], a: 0, e: "Impératif : base verbale." },
+  { q: "The sales figures ______ by 20 % last quarter.", o: ["rose", "raised", "rise", "risen"], a: 0, e: "Rise est intransitif → rose ; raise signifie augmenter quelque chose." },
+  { q: "The company is looking for a candidate ______ can work under pressure.", o: ["who", "which", "whom", "whose"], a: 0, e: "Who remplace une personne sujet." },
+  { q: "We would appreciate it if you ______ us as soon as possible.", o: ["contacted", "contact", "will contact", "contacting"], a: 0, e: "Conditionnel poli : would appreciate if + past simple." },
+  { q: "The warranty covers all ______ for one year.", o: ["repairs", "repair", "repairing", "repaired"], a: 0, e: "Nom pluriel : repairs." },
+  { q: "The office will be closed ______ the holiday.", o: ["during", "while", "since", "for"], a: 0, e: "During + nom (the holiday)." },
+  { q: "She speaks English well, ______ she rarely practices.", o: ["but", "so", "because", "or"], a: 0, e: "But exprime le contraste." },
+  { q: "The manager wants the report ______ on his desk by noon.", o: ["placed", "place", "placing", "to place"], a: 0, e: "Want something + participe passé (passif)." }
 ];
 
 let quizSet = [];
@@ -2076,7 +2310,478 @@ $("#resetProgress").addEventListener("click", () => {
   persist();
   renderDashboard();
   renderGlossary();
+  renderFauxAmis();
 });
+
+/* ============================================================
+   Simulateur TOEIC — 30 questions / 45 minutes
+   ============================================================ */
+const SIM_TOTAL = 30;
+const SIM_SECONDS = 45 * 60;
+let sim = null;
+
+function resetSimulator() {
+  if (sim && sim.timer) clearInterval(sim.timer);
+  sim = null;
+  $("#simIntro").style.display = "block";
+  $("#simExam").style.display = "none";
+  $("#simResult").style.display = "none";
+  $("#simTimer").textContent = fmtTime(SIM_SECONDS);
+  $("#simTimer").classList.remove("warn");
+}
+
+function startSimulator() {
+  if (sim && sim.timer) clearInterval(sim.timer);
+  const set = shuffle([...QUIZ_BANK]).slice(0, SIM_TOTAL).map(item => {
+    const options = item.o.map((text, i) => ({ text, ok: i === item.a }));
+    shuffle(options);
+    return { q: item.q, options, e: item.e };
+  });
+  sim = {
+    set,
+    index: 0,
+    answers: new Array(set.length).fill(null),
+    seconds: SIM_SECONDS,
+    endAt: Date.now() + SIM_SECONDS * 1000,
+    timer: null,
+    done: false
+  };
+  $("#simIntro").style.display = "none";
+  $("#simResult").style.display = "none";
+  $("#simExam").style.display = "block";
+  renderSimQuestion();
+  updateSimTimer();
+  sim.timer = setInterval(() => {
+    if (!sim || sim.done) return;
+    sim.seconds = Math.max(0, Math.ceil((sim.endAt - Date.now()) / 1000));
+    updateSimTimer();
+    if (sim.seconds <= 0) finishSimulator(true);
+  }, 1000);
+}
+
+function updateSimTimer() {
+  if (!sim) return;
+  const t = $("#simTimer");
+  t.textContent = fmtTime(Math.max(0, sim.seconds));
+  t.classList.toggle("warn", sim.seconds <= 300);
+}
+
+function renderSimQuestion() {
+  const q = sim.set[sim.index];
+  $("#simQuestion").textContent = q.q;
+  $("#simCounter").textContent = "Question " + (sim.index + 1) + " / " + sim.set.length;
+  $("#simProg").style.width = (sim.index / sim.set.length * 100) + "%";
+
+  const wrap = $("#simOptions");
+  wrap.replaceChildren();
+  q.options.forEach((op, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt sim-opt";
+    b.dataset.i = String(i);
+    b.textContent = String.fromCharCode(65 + i) + ". " + op.text;
+    if (sim.answers[sim.index] === i) b.classList.add("selected");
+    b.addEventListener("click", () => selectSimOption(i));
+    wrap.appendChild(b);
+  });
+
+  const next = $("#simNext");
+  next.textContent = sim.index === sim.set.length - 1 ? "Terminer le test" : "Question suivante →";
+  next.disabled = sim.answers[sim.index] === null;
+}
+
+function selectSimOption(i) {
+  if (!sim || sim.done) return;
+  sim.answers[sim.index] = i;
+  $$("#simOptions .sim-opt").forEach(b => b.classList.toggle("selected", Number(b.dataset.i) === i));
+  $("#simNext").disabled = false;
+}
+
+$("#simNext").addEventListener("click", () => {
+  if (!sim || sim.done || sim.answers[sim.index] === null) return;
+  if (sim.index < sim.set.length - 1) {
+    sim.index++;
+    renderSimQuestion();
+  } else {
+    finishSimulator(false);
+  }
+});
+
+function simRange(score) {
+  if (score <= 10) return { label: "~300 pts", detail: "niveau A2" };
+  if (score <= 18) return { label: "~400–500 pts", detail: "niveau A2+ / B1 en progression" };
+  if (score <= 25) return { label: "~600 pts", detail: "niveau B1" };
+  return { label: "~700+ pts", detail: "niveau B1+ / B2" };
+}
+
+function finishSimulator(auto) {
+  if (!sim || sim.done) return;
+  sim.done = true;
+  if (sim.timer) {
+    clearInterval(sim.timer);
+    sim.timer = null;
+  }
+  let score = 0;
+  sim.set.forEach((q, i) => {
+    const ans = sim.answers[i];
+    if (ans !== null && q.options[ans].ok) score++;
+  });
+  const r = simRange(score);
+  state.simulator = { score, total: sim.set.length, range: r.label, at: new Date().toISOString() };
+  persist();
+
+  $("#simExam").style.display = "none";
+  const box = $("#simResult");
+  box.style.display = "block";
+  box.innerHTML = "<h2>Résultat du simulateur</h2>" +
+    '<p class="sim-result-score">' + score + " / " + sim.set.length + "</p>" +
+    '<p class="sim-range">Score TOEIC estimé : <strong>' + esc(r.label) + "</strong> · " + esc(r.detail) + "</p>" +
+    '<p class="lead">' + (auto ? "Temps écoulé : le test a été soumis automatiquement." : "Test terminé.") +
+    " Les corrections détaillées se trouvent dans l'onglet Quiz.</p>" +
+    '<button class="btn" id="simRestart" type="button">Refaire le test</button>';
+  $("#simRestart").addEventListener("click", startSimulator);
+}
+
+$("#simStart").addEventListener("click", startSimulator);
+
+/* ============================================================
+   Faux Amis — 60 paires
+   ============================================================ */
+const FAUX_AMIS = [
+  { fr: "actuellement", wrong_en: "actually", correct_en: "currently", example: "She is currently working in London." },
+  { fr: "attendre", wrong_en: "attend", correct_en: "wait for", example: "Please wait for the manager." },
+  { fr: "assister à", wrong_en: "assist", correct_en: "attend", example: "I will attend the meeting tomorrow." },
+  { fr: "avertissement", wrong_en: "advertisement", correct_en: "warning", example: "The company issued a safety warning." },
+  { fr: "balance", wrong_en: "balance", correct_en: "scale", example: "Put the parcel on the scale." },
+  { fr: "blesser", wrong_en: "bless", correct_en: "hurt", example: "He hurt his back at work." },
+  { fr: "bras", wrong_en: "bra", correct_en: "arm", example: "She broke her arm playing tennis." },
+  { fr: "cave", wrong_en: "cave", correct_en: "cellar", example: "The wine is stored in the cellar." },
+  { fr: "chair", wrong_en: "chair", correct_en: "flesh", example: "The knife cut through the flesh." },
+  { fr: "chance", wrong_en: "chance", correct_en: "luck", example: "Good luck with your interview!" },
+  { fr: "chat", wrong_en: "chat", correct_en: "cat", example: "Our cat sleeps all day." },
+  { fr: "chef", wrong_en: "chef", correct_en: "boss", example: "My boss approved the budget." },
+  { fr: "coin", wrong_en: "coin", correct_en: "corner", example: "The bank is on the corner of the street." },
+  { fr: "collège", wrong_en: "college", correct_en: "middle school", example: "My son starts middle school in September." },
+  { fr: "commande", wrong_en: "command", correct_en: "order", example: "We received a large order from a client." },
+  { fr: "comment", wrong_en: "comment", correct_en: "how", example: "How can I contact the support team?" },
+  { fr: "complet", wrong_en: "complete", correct_en: "full", example: "The hotel is full this weekend." },
+  { fr: "contrôle", wrong_en: "control", correct_en: "inspection", example: "The factory passed the safety inspection." },
+  { fr: "convenable", wrong_en: "convenient", correct_en: "suitable", example: "This date is suitable for everyone." },
+  { fr: "corde", wrong_en: "cord", correct_en: "rope", example: "They pulled the boat with a rope." },
+  { fr: "corps", wrong_en: "corps", correct_en: "body", example: "Regular exercise is good for the body." },
+  { fr: "costume", wrong_en: "costume", correct_en: "suit", example: "He wears a dark suit to work." },
+  { fr: "crayon", wrong_en: "crayon", correct_en: "pencil", example: "Write your name with a pencil." },
+  { fr: "déception", wrong_en: "deception", correct_en: "disappointment", example: "The result was a big disappointment." },
+  { fr: "demander", wrong_en: "demand", correct_en: "ask", example: "You can ask the receptionist for help." },
+  { fr: "dent", wrong_en: "dent", correct_en: "tooth", example: "I have a toothache." },
+  { fr: "dossier", wrong_en: "dossier", correct_en: "file", example: "Please save the file on the server." },
+  { fr: "douche", wrong_en: "douche", correct_en: "shower", example: "The room has a private shower." },
+  { fr: "éventuellement", wrong_en: "eventually", correct_en: "possibly", example: "We could possibly deliver on Friday." },
+  { fr: "assurance", wrong_en: "assurance", correct_en: "insurance", example: "You need travel insurance before the trip." },
+  { fr: "fabrique", wrong_en: "fabric", correct_en: "factory", example: "The factory produces car parts." },
+  { fr: "figure", wrong_en: "figure", correct_en: "face", example: "Wash your face before breakfast." },
+  { fr: "file", wrong_en: "file", correct_en: "queue", example: "There was a long queue at the airport." },
+  { fr: "formation", wrong_en: "formation", correct_en: "training", example: "New employees receive two weeks of training." },
+  { fr: "four", wrong_en: "four", correct_en: "oven", example: "Put the cake in the oven." },
+  { fr: "travail", wrong_en: "travel", correct_en: "work", example: "I go to work by bus." },
+  { fr: "gentil", wrong_en: "gentle", correct_en: "kind", example: "She is very kind to her colleagues." },
+  { fr: "sensible", wrong_en: "sensible", correct_en: "sensitive", example: "This is a sensitive subject." },
+  { fr: "habit", wrong_en: "habit", correct_en: "clothes", example: "Pack some warm clothes for the trip." },
+  { fr: "hasard", wrong_en: "hazard", correct_en: "chance", example: "There is a good chance of rain." },
+  { fr: "herbe", wrong_en: "herb", correct_en: "grass", example: "The children played on the grass." },
+  { fr: "heure", wrong_en: "hour", correct_en: "time", example: "What time does the train leave?" },
+  { fr: "histoire", wrong_en: "history", correct_en: "story", example: "She told us an interesting story." },
+  { fr: "stage", wrong_en: "stage", correct_en: "internship", example: "She is doing an internship in marketing." },
+  { fr: "ignorer", wrong_en: "ignore", correct_en: "not know", example: "I do not know the answer." },
+  { fr: "injure", wrong_en: "injury", correct_en: "insult", example: "He shouted an insult at the driver." },
+  { fr: "journal", wrong_en: "journal", correct_en: "newspaper", example: "He reads the newspaper every morning." },
+  { fr: "journée", wrong_en: "journey", correct_en: "day", example: "Have a nice day!" },
+  { fr: "large", wrong_en: "large", correct_en: "wide", example: "The river is very wide here." },
+  { fr: "lecture", wrong_en: "lecture", correct_en: "reading", example: "Reading helps you learn new words." },
+  { fr: "monnaie", wrong_en: "money", correct_en: "change", example: "Keep the change." },
+  { fr: "librairie", wrong_en: "library", correct_en: "bookshop", example: "I bought this novel at the bookshop." },
+  { fr: "licencier", wrong_en: "license", correct_en: "lay off", example: "The company had to lay off ten workers." },
+  { fr: "location", wrong_en: "location", correct_en: "rental", example: "The car rental desk is on the ground floor." },
+  { fr: "pain", wrong_en: "pain", correct_en: "bread", example: "She bought fresh bread." },
+  { fr: "magasin", wrong_en: "magazine", correct_en: "shop", example: "The shop closes at 8 p.m." },
+  { fr: "main", wrong_en: "main", correct_en: "hand", example: "Raise your hand if you have a question." },
+  { fr: "note", wrong_en: "note", correct_en: "bill", example: "Could we have the bill, please?" },
+  { fr: "matériel", wrong_en: "material", correct_en: "equipment", example: "The lab is equipped with modern equipment." },
+  { fr: "médecin", wrong_en: "medicine", correct_en: "doctor", example: "You should see a doctor." }
+];
+
+let faFilter = "all";
+
+function renderFauxAmis() {
+  const grid = $("#faGrid");
+  if (!grid) return;
+  const seen = new Set(state.fauxAmisSeen || []);
+  grid.replaceChildren();
+  const list = FAUX_AMIS.filter(f => {
+    if (faFilter === "known") return seen.has(f.fr);
+    if (faFilter === "learning") return !seen.has(f.fr);
+    return true;
+  });
+  list.forEach(f => {
+    const known = seen.has(f.fr);
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "fa-card" + (known ? " known" : "");
+    card.setAttribute("aria-pressed", String(known));
+    card.innerHTML = '<span class="fa-fr">' + esc(f.fr) + "</span>" +
+      '<span class="fa-row fa-wrong"><span class="fa-mark">❌</span><span>faux ami : <strong>' + esc(f.wrong_en) + "</strong></span></span>" +
+      '<span class="fa-row fa-correct"><span class="fa-mark">✅</span><span>correct : <strong>' + esc(f.correct_en) + "</strong></span></span>" +
+      '<span class="fa-ex">' + esc(f.example) + "</span>" +
+      '<span class="fa-state">' + (known ? "Connu · cliquer pour retirer" : "À apprendre · cliquer pour marquer connu") + "</span>";
+    card.addEventListener("click", () => toggleFauxAmi(f.fr));
+    grid.appendChild(card);
+  });
+  $("#faCount").textContent = list.length + " / " + FAUX_AMIS.length + " affichés · " + seen.size + " connus";
+  $$("#faFilters .chip").forEach(c => c.classList.toggle("active", c.dataset.filter === faFilter));
+}
+
+function toggleFauxAmi(fr) {
+  const set = new Set(state.fauxAmisSeen || []);
+  if (set.has(fr)) set.delete(fr);
+  else set.add(fr);
+  state.fauxAmisSeen = [...set];
+  persist();
+  renderFauxAmis();
+}
+
+$$("#faFilters .chip").forEach(c => c.addEventListener("click", () => {
+  faFilter = c.dataset.filter;
+  renderFauxAmis();
+}));
+
+/* ============================================================
+   Chrono Vocab — 10 mots / 60 secondes
+   ============================================================ */
+let chrono = null;
+
+function newChrono() {
+  if (chrono && chrono.timer) clearInterval(chrono.timer);
+  chrono = null;
+  $("#chronoTime").textContent = "01:00";
+  $("#chronoScore").textContent = "0";
+  $("#chronoCount").textContent = "0";
+  $("#chronoWord").textContent = "Prêt ?";
+  $("#chronoOptions").replaceChildren();
+  setChronoMsg("10 mots, 60 secondes. +1 par bonne réponse, +1 bonus sous 5 secondes.", "");
+  $("#chronoStart").textContent = "Démarrer";
+}
+
+function startChrono() {
+  if (chrono && chrono.timer) clearInterval(chrono.timer);
+  const pool = shuffle([...GLOSSARY]).slice(0, 10);
+  const set = pool.map(w => {
+    const wrongs = [];
+    while (wrongs.length < 3) {
+      const cand = GLOSSARY[Math.floor(Math.random() * GLOSSARY.length)];
+      if (cand.fr !== w.fr && !wrongs.includes(cand.fr)) wrongs.push(cand.fr);
+    }
+    return { en: w.en, fr: w.fr, options: shuffle([w.fr, ...wrongs]) };
+  });
+  chrono = { set, index: 0, score: 0, seconds: 60, endAt: Date.now() + 60000, timer: null, answered: false, done: false, shownAt: 0 };
+  $("#chronoScore").textContent = "0";
+  $("#chronoTime").textContent = "01:00";
+  $("#chronoStart").textContent = "Recommencer";
+  renderChronoQuestion();
+  chrono.timer = setInterval(() => {
+    if (!chrono || chrono.done) return;
+    chrono.seconds = Math.max(0, Math.ceil((chrono.endAt - Date.now()) / 1000));
+    $("#chronoTime").textContent = fmtTime(chrono.seconds);
+    if (chrono.seconds <= 0) finishChrono();
+  }, 1000);
+}
+
+function renderChronoQuestion() {
+  const q = chrono.set[chrono.index];
+  chrono.answered = false;
+  chrono.shownAt = Date.now();
+  $("#chronoWord").textContent = q.en;
+  $("#chronoCount").textContent = String(chrono.index + 1);
+  setChronoMsg("", "");
+  const wrap = $("#chronoOptions");
+  wrap.replaceChildren();
+  q.options.forEach(fr => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chrono-opt";
+    b.textContent = fr;
+    b.dataset.fr = fr;
+    b.addEventListener("click", () => answerChrono(b, fr));
+    wrap.appendChild(b);
+  });
+}
+
+function answerChrono(btn, chosen) {
+  if (!chrono || chrono.done || chrono.answered) return;
+  chrono.answered = true;
+  const q = chrono.set[chrono.index];
+  const elapsed = Date.now() - chrono.shownAt;
+  $$("#chronoOptions .chrono-opt").forEach(b => {
+    b.disabled = true;
+    if (b.dataset.fr === q.fr) b.classList.add("correct");
+  });
+  if (chosen === q.fr) {
+    const bonus = elapsed < 5000 ? 1 : 0;
+    chrono.score += 1 + bonus;
+    markSeen(q.en);
+    setChronoMsg(bonus ? "Rapide ! +2 points" : "Correct ! +1 point", "ok");
+  } else {
+    btn.classList.add("wrong");
+    setChronoMsg("Faux — " + q.en + " = " + q.fr, "bad");
+  }
+  $("#chronoScore").textContent = String(chrono.score);
+  setTimeout(() => {
+    if (!chrono || chrono.done) return;
+    chrono.index++;
+    if (chrono.index >= chrono.set.length) finishChrono();
+    else renderChronoQuestion();
+  }, 850);
+}
+
+function setChronoMsg(text, cls) {
+  const el = $("#chronoMsg");
+  el.textContent = text;
+  el.className = "chrono-msg" + (cls ? " " + cls : "");
+}
+
+function finishChrono() {
+  if (!chrono || chrono.done) return;
+  chrono.done = true;
+  if (chrono.timer) {
+    clearInterval(chrono.timer);
+    chrono.timer = null;
+  }
+  const score = chrono.score;
+  const prevBest = Number(state.chrono && state.chrono.best) || 0;
+  const best = Math.max(prevBest, score);
+  state.chrono = { score, best, at: new Date().toISOString() };
+  state.gamesPlayed = (Number(state.gamesPlayed) || 0) + 1;
+  persist();
+  $("#chronoWord").textContent = "Partie terminée";
+  $("#chronoOptions").replaceChildren();
+  const left = Math.max(0, Math.ceil((chrono.endAt - Date.now()) / 1000));
+  $("#chronoTime").textContent = fmtTime(left);
+  $("#chronoCount").textContent = String(Math.min(10, chrono.index + 1));
+  const recordC = score > 0 && score > prevBest ? " · Nouveau record !" : prevBest > score ? " · Record : " + prevBest : "";
+  setChronoMsg("Score : " + score + " / 20" + recordC, score > 0 ? "ok" : "");
+  $("#chronoStart").textContent = "Rejouer";
+}
+
+$("#chronoStart").addEventListener("click", startChrono);
+
+/* ============================================================
+   Vrai ou Faux — 10 manches
+   ============================================================ */
+let tf = null;
+
+function newTrueFalse() {
+  tf = null;
+  $("#tfCount").textContent = "0";
+  $("#tfScore").textContent = "0";
+  $("#tfWord").textContent = "Prêt ?";
+  $("#tfTrans").textContent = "";
+  $("#tfTrue").disabled = true;
+  $("#tfFalse").disabled = true;
+  $("#tfTrue").className = "btn tf-btn";
+  $("#tfFalse").className = "btn tf-btn";
+  setTFMsg("10 manches : la traduction proposée est-elle correcte ?", "");
+  $("#tfStart").textContent = "Démarrer";
+}
+
+function startTrueFalse() {
+  const pool = shuffle([...GLOSSARY]).slice(0, 10);
+  const flags = shuffle([true, true, true, true, true, false, false, false, false, false]);
+  const rounds = pool.map((w, i) => {
+    const isTrue = flags[i];
+    let shownFr = w.fr;
+    if (!isTrue) {
+      let cand = GLOSSARY[Math.floor(Math.random() * GLOSSARY.length)];
+      while (cand.fr === w.fr) cand = GLOSSARY[Math.floor(Math.random() * GLOSSARY.length)];
+      shownFr = cand.fr;
+    }
+    return { en: w.en, fr: w.fr, shownFr, isTrue };
+  });
+  tf = { rounds, index: 0, score: 0, answered: false, done: false };
+  $("#tfScore").textContent = "0";
+  $("#tfStart").textContent = "Recommencer";
+  renderTFRound();
+}
+
+function renderTFRound() {
+  const r = tf.rounds[tf.index];
+  tf.answered = false;
+  $("#tfCount").textContent = String(tf.index + 1);
+  $("#tfWord").textContent = r.en;
+  $("#tfTrans").textContent = r.shownFr;
+  $("#tfTrue").disabled = false;
+  $("#tfFalse").disabled = false;
+  $("#tfTrue").className = "btn tf-btn";
+  $("#tfFalse").className = "btn tf-btn";
+  setTFMsg("", "");
+}
+
+function answerTF(userSaysTrue) {
+  if (!tf || tf.done || tf.answered) return;
+  tf.answered = true;
+  const r = tf.rounds[tf.index];
+  const ok = userSaysTrue === r.isTrue;
+  const tBtn = $("#tfTrue");
+  const fBtn = $("#tfFalse");
+  tBtn.disabled = true;
+  fBtn.disabled = true;
+  const chosen = userSaysTrue ? tBtn : fBtn;
+  const correctBtn = r.isTrue ? tBtn : fBtn;
+  if (ok) {
+    tf.score++;
+    markSeen(r.en);
+    chosen.classList.add("correct");
+    setTFMsg("Bonne réponse !", "ok");
+  } else {
+    chosen.classList.add("wrong");
+    correctBtn.classList.add("correct");
+    setTFMsg("Faux — " + r.en + " = " + r.fr, "bad");
+  }
+  $("#tfScore").textContent = String(tf.score);
+  setTimeout(() => {
+    if (!tf || tf.done) return;
+    tf.index++;
+    if (tf.index >= 10) finishTF();
+    else renderTFRound();
+  }, 950);
+}
+
+function setTFMsg(text, cls) {
+  const el = $("#tfMsg");
+  el.textContent = text;
+  el.className = "chrono-msg" + (cls ? " " + cls : "");
+}
+
+function finishTF() {
+  if (!tf || tf.done) return;
+  tf.done = true;
+  const score = tf.score;
+  const prevBest = Number(state.trueFalse && state.trueFalse.best) || 0;
+  const best = Math.max(prevBest, score);
+  state.trueFalse = { score, best, at: new Date().toISOString() };
+  state.gamesPlayed = (Number(state.gamesPlayed) || 0) + 1;
+  persist();
+  $("#tfWord").textContent = "Partie terminée";
+  $("#tfTrans").textContent = "";
+  $("#tfTrue").disabled = true;
+  $("#tfFalse").disabled = true;
+  $("#tfCount").textContent = "10";
+  const recordT = score > 0 && score > prevBest ? " · Nouveau record !" : prevBest > score ? " · Record : " + prevBest : "";
+  setTFMsg("Score : " + score + " / 10" + recordT, score > 0 ? "ok" : "");
+  $("#tfStart").textContent = "Rejouer";
+}
+
+$("#tfStart").addEventListener("click", startTrueFalse);
+$("#tfTrue").addEventListener("click", () => answerTF(true));
+$("#tfFalse").addEventListener("click", () => answerTF(false));
 
 /* ============================================================
    Démarrage
@@ -2084,6 +2789,9 @@ $("#resetProgress").addEventListener("click", () => {
 startQuiz();
 newHangman();
 newMemory();
+newChrono();
+newTrueFalse();
+renderFauxAmis();
 renderDashboard();
 </script>
 </body>
